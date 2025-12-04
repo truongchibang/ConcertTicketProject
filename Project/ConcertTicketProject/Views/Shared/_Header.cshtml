@@ -1,0 +1,39 @@
+﻿<header class="bg-primary text-white p-3">
+    <div class="container d-flex justify-content-between align-items-center">
+        <!-- Logo -->
+        <a href="/" class="logo fw-bold fs-4 text-white">Concert Ticket (Ticketbox Clone)</a>
+
+        <!-- Search Bar -->
+        <input type="text" placeholder="Tìm kiếm sự kiện..." class="form-control w-25 mx-3" />
+
+        <!-- Navigation Menu -->
+        <nav class="nav-menu d-flex">
+            <a href="/events/live-music" class="nav-link text-white mx-2">Nhạc sống</a>
+            <a href="/events/stage-arts" class="nav-link text-white mx-2">Sân khấu & Nghệ thuật</a>
+            <a href="/events/sports" class="nav-link text-white mx-2">Thể Thao</a>
+            <a href="/events/others" class="nav-link text-white mx-2">Khác</a>
+            <a href="/resale-tickets" class="nav-link text-white mx-2">Vé bán lại</a>
+        </nav>
+
+        <!-- User Account Links -->
+        <div class="user-links d-flex align-items-center">
+            @if (User.Identity.IsAuthenticated)
+            {
+                <a href="/my-tickets" class="nav-link text-white mx-2">Vé của tôi</a>
+                <a href="/account/logout" class="nav-link text-white mx-2">Đăng xuất</a>
+            }
+            else
+            {
+                <a href="/account/login" class="nav-link text-white mx-2">Đăng nhập</a>
+                <a href="/account/register" class="nav-link text-white mx-2">Đăng ký</a>
+            }
+            <a href="/organizer/create-event" class="nav-link text-white mx-2">Tạo sự kiện</a>
+        </div>
+
+        <!-- Language Selector -->
+        <div class="language-selector d-flex">
+            <a href="?lang=vi" class="nav-link text-white mx-1">Tiếng Việt</a>
+            <a href="?lang=en" class="nav-link text-white mx-1">English</a>
+        </div>
+    </div>
+</header>
