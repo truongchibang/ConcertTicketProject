@@ -1,26 +1,58 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\bangc\\OneDrive\\M\u00E1y t\u00EDnh\\ConcertTicketProject\\ConcertTicketProject\\",
+  "WorkspaceRootPath": "C:\\Users\\bangc\\OneDrive\\M\u00E1y t\u00EDnh\\T\u00E0i li\u1EC7u - FPT University\\K\u00EC 7\\PRN222\\ConcertTicketProject\\Project\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{DE90651A-7E7C-4480-83E6-6EEDB108755E}|ConcertTicketProject\\ConcertTicketProject.csproj|c:\\users\\bangc\\onedrive\\m\u00E1y t\u00EDnh\\concertticketproject\\concertticketproject\\concertticketproject\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
-      "RelativeMoniker": "D:0:0:{DE90651A-7E7C-4480-83E6-6EEDB108755E}|ConcertTicketProject\\ConcertTicketProject.csproj|solutionrelative:concertticketproject\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+      "AbsoluteMoniker": "D:0:0:{DE90651A-7E7C-4480-83E6-6EEDB108755E}|ConcertTicketProject\\ConcertTicketProject.csproj|c:\\users\\bangc\\onedrive\\m\u00E1y t\u00EDnh\\t\u00E0i li\u1EC7u - fpt university\\k\u00EC 7\\prn222\\concertticketproject\\project\\concertticketproject\\views\\shared\\_header.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{DE90651A-7E7C-4480-83E6-6EEDB108755E}|ConcertTicketProject\\ConcertTicketProject.csproj|solutionrelative:concertticketproject\\views\\shared\\_header.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{DE90651A-7E7C-4480-83E6-6EEDB108755E}|ConcertTicketProject\\ConcertTicketProject.csproj|c:\\users\\bangc\\onedrive\\m\u00E1y t\u00EDnh\\concertticketproject\\concertticketproject\\concertticketproject\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{DE90651A-7E7C-4480-83E6-6EEDB108755E}|ConcertTicketProject\\ConcertTicketProject.csproj|c:\\users\\bangc\\onedrive\\m\u00E1y t\u00EDnh\\t\u00E0i li\u1EC7u - fpt university\\k\u00EC 7\\prn222\\concertticketproject\\project\\concertticketproject\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{DE90651A-7E7C-4480-83E6-6EEDB108755E}|ConcertTicketProject\\ConcertTicketProject.csproj|solutionrelative:concertticketproject\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DE90651A-7E7C-4480-83E6-6EEDB108755E}|ConcertTicketProject\\ConcertTicketProject.csproj|c:\\users\\bangc\\onedrive\\m\u00E1y t\u00EDnh\\t\u00E0i li\u1EC7u - fpt university\\k\u00EC 7\\prn222\\concertticketproject\\project\\concertticketproject\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{DE90651A-7E7C-4480-83E6-6EEDB108755E}|ConcertTicketProject\\ConcertTicketProject.csproj|solutionrelative:concertticketproject\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DE90651A-7E7C-4480-83E6-6EEDB108755E}|ConcertTicketProject\\ConcertTicketProject.csproj|c:\\users\\bangc\\onedrive\\m\u00E1y t\u00EDnh\\t\u00E0i li\u1EC7u - fpt university\\k\u00EC 7\\prn222\\concertticketproject\\project\\concertticketproject\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{DE90651A-7E7C-4480-83E6-6EEDB108755E}|ConcertTicketProject\\ConcertTicketProject.csproj|solutionrelative:concertticketproject\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{DE90651A-7E7C-4480-83E6-6EEDB108755E}|ConcertTicketProject\\ConcertTicketProject.csproj|c:\\users\\bangc\\onedrive\\m\u00E1y t\u00EDnh\\concertticketproject\\concertticketproject\\concertticketproject\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{DE90651A-7E7C-4480-83E6-6EEDB108755E}|ConcertTicketProject\\ConcertTicketProject.csproj|solutionrelative:concertticketproject\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{DE90651A-7E7C-4480-83E6-6EEDB108755E}|ConcertTicketProject\\ConcertTicketProject.csproj|c:\\users\\bangc\\onedrive\\m\u00E1y t\u00EDnh\\t\u00E0i li\u1EC7u - fpt university\\k\u00EC 7\\prn222\\concertticketproject\\project\\concertticketproject\\modelsviews\\homeviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DE90651A-7E7C-4480-83E6-6EEDB108755E}|ConcertTicketProject\\ConcertTicketProject.csproj|solutionrelative:concertticketproject\\modelsviews\\homeviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{DE90651A-7E7C-4480-83E6-6EEDB108755E}|ConcertTicketProject\\ConcertTicketProject.csproj|c:\\users\\bangc\\onedrive\\m\u00E1y t\u00EDnh\\concertticketproject\\concertticketproject\\concertticketproject\\concertticketproject.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "AbsoluteMoniker": "D:0:0:{DE90651A-7E7C-4480-83E6-6EEDB108755E}|ConcertTicketProject\\ConcertTicketProject.csproj|c:\\users\\bangc\\onedrive\\m\u00E1y t\u00EDnh\\t\u00E0i li\u1EC7u - fpt university\\k\u00EC 7\\prn222\\concertticketproject\\project\\concertticketproject\\repository\\excute\\cloudinaryservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DE90651A-7E7C-4480-83E6-6EEDB108755E}|ConcertTicketProject\\ConcertTicketProject.csproj|solutionrelative:concertticketproject\\repository\\excute\\cloudinaryservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DE90651A-7E7C-4480-83E6-6EEDB108755E}|ConcertTicketProject\\ConcertTicketProject.csproj|c:\\users\\bangc\\onedrive\\m\u00E1y t\u00EDnh\\t\u00E0i li\u1EC7u - fpt university\\k\u00EC 7\\prn222\\concertticketproject\\project\\concertticketproject\\services\\icloudinaryservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DE90651A-7E7C-4480-83E6-6EEDB108755E}|ConcertTicketProject\\ConcertTicketProject.csproj|solutionrelative:concertticketproject\\services\\icloudinaryservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DE90651A-7E7C-4480-83E6-6EEDB108755E}|ConcertTicketProject\\ConcertTicketProject.csproj|c:\\users\\bangc\\onedrive\\m\u00E1y t\u00EDnh\\t\u00E0i li\u1EC7u - fpt university\\k\u00EC 7\\prn222\\concertticketproject\\project\\concertticketproject\\concertticketproject.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
       "RelativeMoniker": "D:0:0:{DE90651A-7E7C-4480-83E6-6EEDB108755E}|ConcertTicketProject\\ConcertTicketProject.csproj|solutionrelative:concertticketproject\\concertticketproject.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{DE90651A-7E7C-4480-83E6-6EEDB108755E}|ConcertTicketProject\\ConcertTicketProject.csproj|c:\\users\\bangc\\onedrive\\m\u00E1y t\u00EDnh\\concertticketproject\\concertticketproject\\concertticketproject\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{DE90651A-7E7C-4480-83E6-6EEDB108755E}|ConcertTicketProject\\ConcertTicketProject.csproj|solutionrelative:concertticketproject\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{DE90651A-7E7C-4480-83E6-6EEDB108755E}|ConcertTicketProject\\ConcertTicketProject.csproj|c:\\users\\bangc\\onedrive\\m\u00E1y t\u00EDnh\\t\u00E0i li\u1EC7u - fpt university\\k\u00EC 7\\prn222\\concertticketproject\\project\\concertticketproject\\repository\\ieventrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DE90651A-7E7C-4480-83E6-6EEDB108755E}|ConcertTicketProject\\ConcertTicketProject.csproj|solutionrelative:concertticketproject\\repository\\ieventrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DE90651A-7E7C-4480-83E6-6EEDB108755E}|ConcertTicketProject\\ConcertTicketProject.csproj|c:\\users\\bangc\\onedrive\\m\u00E1y t\u00EDnh\\t\u00E0i li\u1EC7u - fpt university\\k\u00EC 7\\prn222\\concertticketproject\\project\\concertticketproject\\repository\\excute\\eventrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DE90651A-7E7C-4480-83E6-6EEDB108755E}|ConcertTicketProject\\ConcertTicketProject.csproj|solutionrelative:concertticketproject\\repository\\excute\\eventrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DE90651A-7E7C-4480-83E6-6EEDB108755E}|ConcertTicketProject\\ConcertTicketProject.csproj|c:\\users\\bangc\\onedrive\\m\u00E1y t\u00EDnh\\t\u00E0i li\u1EC7u - fpt university\\k\u00EC 7\\prn222\\concertticketproject\\project\\concertticketproject\\models\\event.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DE90651A-7E7C-4480-83E6-6EEDB108755E}|ConcertTicketProject\\ConcertTicketProject.csproj|solutionrelative:concertticketproject\\models\\event.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DE90651A-7E7C-4480-83E6-6EEDB108755E}|ConcertTicketProject\\ConcertTicketProject.csproj|c:\\users\\bangc\\onedrive\\m\u00E1y t\u00EDnh\\t\u00E0i li\u1EC7u - fpt university\\k\u00EC 7\\prn222\\concertticketproject\\project\\concertticketproject\\models\\ticket.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DE90651A-7E7C-4480-83E6-6EEDB108755E}|ConcertTicketProject\\ConcertTicketProject.csproj|solutionrelative:concertticketproject\\models\\ticket.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DE90651A-7E7C-4480-83E6-6EEDB108755E}|ConcertTicketProject\\ConcertTicketProject.csproj|c:\\users\\bangc\\onedrive\\m\u00E1y t\u00EDnh\\t\u00E0i li\u1EC7u - fpt university\\k\u00EC 7\\prn222\\concertticketproject\\project\\concertticketproject\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DE90651A-7E7C-4480-83E6-6EEDB108755E}|ConcertTicketProject\\ConcertTicketProject.csproj|solutionrelative:concertticketproject\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -35,36 +67,140 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "launchSettings.json",
-              "DocumentMoniker": "C:\\Users\\bangc\\OneDrive\\M\u00E1y t\u00EDnh\\ConcertTicketProject\\ConcertTicketProject\\ConcertTicketProject\\Properties\\launchSettings.json",
-              "RelativeDocumentMoniker": "ConcertTicketProject\\Properties\\launchSettings.json",
-              "ToolTip": "C:\\Users\\bangc\\OneDrive\\M\u00E1y t\u00EDnh\\ConcertTicketProject\\ConcertTicketProject\\ConcertTicketProject\\Properties\\launchSettings.json",
-              "RelativeToolTip": "ConcertTicketProject\\Properties\\launchSettings.json",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABgAAAAvAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2025-12-04T02:18:22.769Z",
+              "Title": "_Header.cshtml",
+              "DocumentMoniker": "C:\\Users\\bangc\\OneDrive\\M\u00E1y t\u00EDnh\\T\u00E0i li\u1EC7u - FPT University\\K\u00EC 7\\PRN222\\ConcertTicketProject\\Project\\ConcertTicketProject\\Views\\Shared\\_Header.cshtml",
+              "RelativeDocumentMoniker": "ConcertTicketProject\\Views\\Shared\\_Header.cshtml",
+              "ToolTip": "C:\\Users\\bangc\\OneDrive\\M\u00E1y t\u00EDnh\\T\u00E0i li\u1EC7u - FPT University\\K\u00EC 7\\PRN222\\ConcertTicketProject\\Project\\ConcertTicketProject\\Views\\Shared\\_Header.cshtml",
+              "RelativeToolTip": "ConcertTicketProject\\Views\\Shared\\_Header.cshtml",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAA8AAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-08T08:03:24.255Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "CloudinaryService.cs",
+              "DocumentMoniker": "C:\\Users\\bangc\\OneDrive\\M\u00E1y t\u00EDnh\\T\u00E0i li\u1EC7u - FPT University\\K\u00EC 7\\PRN222\\ConcertTicketProject\\Project\\ConcertTicketProject\\Repository\\Excute\\CloudinaryService.cs",
+              "RelativeDocumentMoniker": "ConcertTicketProject\\Repository\\Excute\\CloudinaryService.cs",
+              "ToolTip": "C:\\Users\\bangc\\OneDrive\\M\u00E1y t\u00EDnh\\T\u00E0i li\u1EC7u - FPT University\\K\u00EC 7\\PRN222\\ConcertTicketProject\\Project\\ConcertTicketProject\\Repository\\Excute\\CloudinaryService.cs",
+              "RelativeToolTip": "ConcertTicketProject\\Repository\\Excute\\CloudinaryService.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAACEAAAA2AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-08T07:49:24.403Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "ICloudinaryService.cs",
+              "DocumentMoniker": "C:\\Users\\bangc\\OneDrive\\M\u00E1y t\u00EDnh\\T\u00E0i li\u1EC7u - FPT University\\K\u00EC 7\\PRN222\\ConcertTicketProject\\Project\\ConcertTicketProject\\Services\\ICloudinaryService.cs",
+              "RelativeDocumentMoniker": "ConcertTicketProject\\Services\\ICloudinaryService.cs",
+              "ToolTip": "C:\\Users\\bangc\\OneDrive\\M\u00E1y t\u00EDnh\\T\u00E0i li\u1EC7u - FPT University\\K\u00EC 7\\PRN222\\ConcertTicketProject\\Project\\ConcertTicketProject\\Services\\ICloudinaryService.cs",
+              "RelativeToolTip": "ConcertTicketProject\\Services\\ICloudinaryService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-08T07:48:52.79Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 1,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\bangc\\OneDrive\\M\u00E1y t\u00EDnh\\T\u00E0i li\u1EC7u - FPT University\\K\u00EC 7\\PRN222\\ConcertTicketProject\\Project\\ConcertTicketProject\\appsettings.json",
+              "RelativeDocumentMoniker": "ConcertTicketProject\\appsettings.json",
+              "ToolTip": "C:\\Users\\bangc\\OneDrive\\M\u00E1y t\u00EDnh\\T\u00E0i li\u1EC7u - FPT University\\K\u00EC 7\\PRN222\\ConcertTicketProject\\Project\\ConcertTicketProject\\appsettings.json",
+              "RelativeToolTip": "ConcertTicketProject\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-12-08T07:47:40.068Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "IEventRepository.cs",
+              "DocumentMoniker": "C:\\Users\\bangc\\OneDrive\\M\u00E1y t\u00EDnh\\T\u00E0i li\u1EC7u - FPT University\\K\u00EC 7\\PRN222\\ConcertTicketProject\\Project\\ConcertTicketProject\\Repository\\IEventRepository.cs",
+              "RelativeDocumentMoniker": "ConcertTicketProject\\Repository\\IEventRepository.cs",
+              "ToolTip": "C:\\Users\\bangc\\OneDrive\\M\u00E1y t\u00EDnh\\T\u00E0i li\u1EC7u - FPT University\\K\u00EC 7\\PRN222\\ConcertTicketProject\\Project\\ConcertTicketProject\\Repository\\IEventRepository.cs",
+              "RelativeToolTip": "ConcertTicketProject\\Repository\\IEventRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAA/AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-08T07:19:56.517Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Ticket.cs",
+              "DocumentMoniker": "C:\\Users\\bangc\\OneDrive\\M\u00E1y t\u00EDnh\\T\u00E0i li\u1EC7u - FPT University\\K\u00EC 7\\PRN222\\ConcertTicketProject\\Project\\ConcertTicketProject\\Models\\Ticket.cs",
+              "RelativeDocumentMoniker": "ConcertTicketProject\\Models\\Ticket.cs",
+              "ToolTip": "C:\\Users\\bangc\\OneDrive\\M\u00E1y t\u00EDnh\\T\u00E0i li\u1EC7u - FPT University\\K\u00EC 7\\PRN222\\ConcertTicketProject\\Project\\ConcertTicketProject\\Models\\Ticket.cs",
+              "RelativeToolTip": "ConcertTicketProject\\Models\\Ticket.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-08T07:00:41.141Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Event.cs",
+              "DocumentMoniker": "C:\\Users\\bangc\\OneDrive\\M\u00E1y t\u00EDnh\\T\u00E0i li\u1EC7u - FPT University\\K\u00EC 7\\PRN222\\ConcertTicketProject\\Project\\ConcertTicketProject\\Models\\Event.cs",
+              "RelativeDocumentMoniker": "ConcertTicketProject\\Models\\Event.cs",
+              "ToolTip": "C:\\Users\\bangc\\OneDrive\\M\u00E1y t\u00EDnh\\T\u00E0i li\u1EC7u - FPT University\\K\u00EC 7\\PRN222\\ConcertTicketProject\\Project\\ConcertTicketProject\\Models\\Event.cs",
+              "RelativeToolTip": "ConcertTicketProject\\Models\\Event.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAAA3wAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-08T07:00:23.157Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "EventRepository.cs",
+              "DocumentMoniker": "C:\\Users\\bangc\\OneDrive\\M\u00E1y t\u00EDnh\\T\u00E0i li\u1EC7u - FPT University\\K\u00EC 7\\PRN222\\ConcertTicketProject\\Project\\ConcertTicketProject\\Repository\\Excute\\EventRepository.cs",
+              "RelativeDocumentMoniker": "ConcertTicketProject\\Repository\\Excute\\EventRepository.cs",
+              "ToolTip": "C:\\Users\\bangc\\OneDrive\\M\u00E1y t\u00EDnh\\T\u00E0i li\u1EC7u - FPT University\\K\u00EC 7\\PRN222\\ConcertTicketProject\\Project\\ConcertTicketProject\\Repository\\Excute\\EventRepository.cs",
+              "RelativeToolTip": "ConcertTicketProject\\Repository\\Excute\\EventRepository.cs",
+              "ViewState": "AgIAABkAAAAAAAAAAAAYwFUAAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-08T06:59:48.722Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "HomeViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\bangc\\OneDrive\\M\u00E1y t\u00EDnh\\T\u00E0i li\u1EC7u - FPT University\\K\u00EC 7\\PRN222\\ConcertTicketProject\\Project\\ConcertTicketProject\\ModelsViews\\HomeViewModel.cs",
+              "RelativeDocumentMoniker": "ConcertTicketProject\\ModelsViews\\HomeViewModel.cs",
+              "ToolTip": "C:\\Users\\bangc\\OneDrive\\M\u00E1y t\u00EDnh\\T\u00E0i li\u1EC7u - FPT University\\K\u00EC 7\\PRN222\\ConcertTicketProject\\Project\\ConcertTicketProject\\ModelsViews\\HomeViewModel.cs",
+              "RelativeToolTip": "ConcertTicketProject\\ModelsViews\\HomeViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-08T06:45:10.828Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
               "Title": "HomeController.cs",
-              "DocumentMoniker": "C:\\Users\\bangc\\OneDrive\\M\u00E1y t\u00EDnh\\ConcertTicketProject\\ConcertTicketProject\\ConcertTicketProject\\Controllers\\HomeController.cs",
+              "DocumentMoniker": "C:\\Users\\bangc\\OneDrive\\M\u00E1y t\u00EDnh\\T\u00E0i li\u1EC7u - FPT University\\K\u00EC 7\\PRN222\\ConcertTicketProject\\Project\\ConcertTicketProject\\Controllers\\HomeController.cs",
               "RelativeDocumentMoniker": "ConcertTicketProject\\Controllers\\HomeController.cs",
-              "ToolTip": "C:\\Users\\bangc\\OneDrive\\M\u00E1y t\u00EDnh\\ConcertTicketProject\\ConcertTicketProject\\ConcertTicketProject\\Controllers\\HomeController.cs",
+              "ToolTip": "C:\\Users\\bangc\\OneDrive\\M\u00E1y t\u00EDnh\\T\u00E0i li\u1EC7u - FPT University\\K\u00EC 7\\PRN222\\ConcertTicketProject\\Project\\ConcertTicketProject\\Controllers\\HomeController.cs",
               "RelativeToolTip": "ConcertTicketProject\\Controllers\\HomeController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABgAAAABAAAAAAAAAA==",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAxwCMAAAAKAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-12-04T02:17:47.525Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 12,
               "Title": "Program.cs",
-              "DocumentMoniker": "C:\\Users\\bangc\\OneDrive\\M\u00E1y t\u00EDnh\\ConcertTicketProject\\ConcertTicketProject\\ConcertTicketProject\\Program.cs",
+              "DocumentMoniker": "C:\\Users\\bangc\\OneDrive\\M\u00E1y t\u00EDnh\\T\u00E0i li\u1EC7u - FPT University\\K\u00EC 7\\PRN222\\ConcertTicketProject\\Project\\ConcertTicketProject\\Program.cs",
               "RelativeDocumentMoniker": "ConcertTicketProject\\Program.cs",
-              "ToolTip": "C:\\Users\\bangc\\OneDrive\\M\u00E1y t\u00EDnh\\ConcertTicketProject\\ConcertTicketProject\\ConcertTicketProject\\Program.cs",
+              "ToolTip": "C:\\Users\\bangc\\OneDrive\\M\u00E1y t\u00EDnh\\T\u00E0i li\u1EC7u - FPT University\\K\u00EC 7\\PRN222\\ConcertTicketProject\\Project\\ConcertTicketProject\\Program.cs",
               "RelativeToolTip": "ConcertTicketProject\\Program.cs",
               "ViewState": "AgIAAA8AAAAAAAAAAAAAACUAAAAXAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -73,26 +209,26 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "ConcertTicketProject",
-              "DocumentMoniker": "C:\\Users\\bangc\\OneDrive\\M\u00E1y t\u00EDnh\\ConcertTicketProject\\ConcertTicketProject\\ConcertTicketProject\\ConcertTicketProject.csproj",
+              "DocumentIndex": 7,
+              "Title": "ConcertTicketProject.csproj",
+              "DocumentMoniker": "C:\\Users\\bangc\\OneDrive\\M\u00E1y t\u00EDnh\\T\u00E0i li\u1EC7u - FPT University\\K\u00EC 7\\PRN222\\ConcertTicketProject\\Project\\ConcertTicketProject\\ConcertTicketProject.csproj",
               "RelativeDocumentMoniker": "ConcertTicketProject\\ConcertTicketProject.csproj",
-              "ToolTip": "C:\\Users\\bangc\\OneDrive\\M\u00E1y t\u00EDnh\\ConcertTicketProject\\ConcertTicketProject\\ConcertTicketProject\\ConcertTicketProject.csproj",
+              "ToolTip": "C:\\Users\\bangc\\OneDrive\\M\u00E1y t\u00EDnh\\T\u00E0i li\u1EC7u - FPT University\\K\u00EC 7\\PRN222\\ConcertTicketProject\\Project\\ConcertTicketProject\\ConcertTicketProject.csproj",
               "RelativeToolTip": "ConcertTicketProject\\ConcertTicketProject.csproj",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
               "WhenOpened": "2025-12-04T02:10:30.928Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 2,
               "Title": "Index.cshtml",
-              "DocumentMoniker": "C:\\Users\\bangc\\OneDrive\\M\u00E1y t\u00EDnh\\ConcertTicketProject\\ConcertTicketProject\\ConcertTicketProject\\Views\\Home\\Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\bangc\\OneDrive\\M\u00E1y t\u00EDnh\\T\u00E0i li\u1EC7u - FPT University\\K\u00EC 7\\PRN222\\ConcertTicketProject\\Project\\ConcertTicketProject\\Views\\Home\\Index.cshtml",
               "RelativeDocumentMoniker": "ConcertTicketProject\\Views\\Home\\Index.cshtml",
-              "ToolTip": "C:\\Users\\bangc\\OneDrive\\M\u00E1y t\u00EDnh\\ConcertTicketProject\\ConcertTicketProject\\ConcertTicketProject\\Views\\Home\\Index.cshtml",
+              "ToolTip": "C:\\Users\\bangc\\OneDrive\\M\u00E1y t\u00EDnh\\T\u00E0i li\u1EC7u - FPT University\\K\u00EC 7\\PRN222\\ConcertTicketProject\\Project\\ConcertTicketProject\\Views\\Home\\Index.cshtml",
               "RelativeToolTip": "ConcertTicketProject\\Views\\Home\\Index.cshtml",
-              "ViewState": "AgIAAH8AAAAAAAAAAAAswJoAAAAKAAAAAAAAAA==",
+              "ViewState": "AgIAACkAAAAAAAAAAAAwwEoAAAAGAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2025-12-04T02:09:42.79Z",
               "EditorCaption": ""

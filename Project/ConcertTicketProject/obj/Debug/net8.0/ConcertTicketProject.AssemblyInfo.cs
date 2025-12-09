@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ConcertTicketProject")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+997f5757b083782caadab2c314e0861a2aaacdd8")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+37cd3e1288c6165f7eb137a5405dc49c5d32c093")]
 [assembly: System.Reflection.AssemblyProductAttribute("ConcertTicketProject")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ConcertTicketProject")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

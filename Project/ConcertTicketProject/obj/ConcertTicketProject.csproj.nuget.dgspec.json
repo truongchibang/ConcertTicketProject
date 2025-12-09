@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\bangc\\OneDrive\\Máy tính\\ConcertTicketProject\\ConcertTicketProject\\ConcertTicketProject\\ConcertTicketProject.csproj": {}
+    "C:\\Users\\bangc\\OneDrive\\Máy tính\\Tài liệu - FPT University\\Kì 7\\PRN222\\ConcertTicketProject\\Project\\ConcertTicketProject\\ConcertTicketProject.csproj": {}
   },
   "projects": {
-    "C:\\Users\\bangc\\OneDrive\\Máy tính\\ConcertTicketProject\\ConcertTicketProject\\ConcertTicketProject\\ConcertTicketProject.csproj": {
+    "C:\\Users\\bangc\\OneDrive\\Máy tính\\Tài liệu - FPT University\\Kì 7\\PRN222\\ConcertTicketProject\\Project\\ConcertTicketProject\\ConcertTicketProject.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\bangc\\OneDrive\\Máy tính\\ConcertTicketProject\\ConcertTicketProject\\ConcertTicketProject\\ConcertTicketProject.csproj",
+        "projectUniqueName": "C:\\Users\\bangc\\OneDrive\\Máy tính\\Tài liệu - FPT University\\Kì 7\\PRN222\\ConcertTicketProject\\Project\\ConcertTicketProject\\ConcertTicketProject.csproj",
         "projectName": "ConcertTicketProject",
-        "projectPath": "C:\\Users\\bangc\\OneDrive\\Máy tính\\ConcertTicketProject\\ConcertTicketProject\\ConcertTicketProject\\ConcertTicketProject.csproj",
+        "projectPath": "C:\\Users\\bangc\\OneDrive\\Máy tính\\Tài liệu - FPT University\\Kì 7\\PRN222\\ConcertTicketProject\\Project\\ConcertTicketProject\\ConcertTicketProject.csproj",
         "packagesPath": "C:\\Users\\bangc\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\bangc\\OneDrive\\Máy tính\\ConcertTicketProject\\ConcertTicketProject\\ConcertTicketProject\\obj\\",
+        "outputPath": "C:\\Users\\bangc\\OneDrive\\Máy tính\\Tài liệu - FPT University\\Kì 7\\PRN222\\ConcertTicketProject\\Project\\ConcertTicketProject\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -50,6 +50,10 @@
         "net8.0": {
           "targetAlias": "net8.0",
           "dependencies": {
+            "CloudinaryDotNet": {
+              "target": "Package",
+              "version": "[1.27.9, )"
+            },
             "MailKit": {
               "target": "Package",
               "version": "[4.14.1, )"

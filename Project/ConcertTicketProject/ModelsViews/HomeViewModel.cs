@@ -2,10 +2,10 @@
 
 public class HomeViewModel
 {
-    public IEnumerable<Event> FeaturedEvents { get; set; }
-    public IEnumerable<Event> NewEvents { get; set; }
-    public IEnumerable<Event> BestSellers { get; set; }
-    public IEnumerable<Category> Categories { get; set; }
+    public IEnumerable<Event> FeaturedEvents { get; set; } = new List<Event>();
+    public IEnumerable<Event> NewEvents { get; set; } = new List<Event>();
+    public IEnumerable<Event> BestSellers { get; set; } = new List<Event>();
+    public IEnumerable<Category> Categories { get; set; } = new List<Category>();
     public string SearchQuery { get; set; }
     public int CategoryId { get; set; }
     public decimal MinPrice { get; set; }
@@ -13,8 +13,7 @@ public class HomeViewModel
     public string SortBy { get; set; }
     public int CurrentPage { get; set; } = 1;
     public int TotalPages { get; set; }
-    // Recommendation lists
-    public IEnumerable<Event> SameCategoryEvents { get; set; }
-    public IEnumerable<Event> NewestRecommendations { get; set; }
-    public IEnumerable<Event> BestSellerRecommendations { get; set; }
+    public IEnumerable<Event> SameCategoryEvents { get; set; } = new List<Event>();
+    public IEnumerable<Event> NewestRecommendations { get; set; } = new List<Event>();
+    public IEnumerable<Event> BestSellerRecommendations { get; set; } = new List<Event>();
 }
