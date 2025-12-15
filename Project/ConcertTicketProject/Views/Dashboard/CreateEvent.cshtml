@@ -1,0 +1,144 @@
+﻿@model ConcertTicketProject.Test.Event
+@{
+    Layout = "_OrganizationLayout";
+    ViewData["Title"] = "Tạo Sự Kiện Mới";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-10 col-xl-8">
+        <div class="card shadow-lg border-0 rounded-lg">
+            <div class="card-header bg-success text-white text-center py-4">
+                <h3 class="mb-0 fw-bold">
+                    <i class="fas fa-plus-circle me-3"></i>Tạo Sự Kiện Mới
+                </h3>
+            </div>
+
+            <div class="card-body p-5">
+                <form asp-action="CreateEvent" method="post" enctype="multipart/form-data">
+                    <div class="row g-4">
+                        <!-- Tên sự kiện -->
+                        <div class="col-md-12">
+                            <label asp-for="Name" class="form-label fw-bold text-dark">
+                                <i class="fas fa-heading me-2 text-success"></i>Tên Sự Kiện <span class="text-danger">*</span>
+                            </label>
+                            <input asp-for="Name" class="form-control form-control-lg" placeholder="VD: Anh Trai Vượt Ngàn Chông Gai Live Concert" />
+                            <span asp-validation-for="Name" class="text-danger"></span>
+                        </div>
+
+                        <!-- Ngày giờ & Địa điểm -->
+                        <div class="col-md-6">
+                            <label asp-for="Date" class="form-label fw-bold text-dark">
+                                <i class="fas fa-calendar-alt me-2 text-success"></i>Ngày Giờ Diễn Ra <span class="text-danger">*</span>
+                            </label>
+                            <input asp-for="Date" type="datetime-local" class="form-control form-control-lg" />
+                            <span asp-validation-for="Date" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="Venue" class="form-label fw-bold text-dark">
+                                <i class="fas fa-map-marker-alt me-2 text-success"></i>Địa Điểm <span class="text-danger">*</span>
+                            </label>
+                            <input asp-for="Venue" class="form-control form-control-lg" placeholder="VD: Sân vận động Quân khu 7, TP. Hồ Chí Minh" />
+                            <span asp-validation-for="Venue" class="text-danger"></span>
+                        </div>
+
+                        <!-- Danh mục -->
+                        <div class="col-md-6">
+                            <label asp-for="CategoryId" class="form-label fw-bold text-dark">
+                                <i class="fas fa-tags me-2 text-success"></i>Danh Mục <span class="text-danger">*</span>
+                            </label>
+                            <select asp-for="CategoryId" class="form-select form-select-lg" asp-items="ViewBag.Categories"></select>
+                            <span asp-validation-for="CategoryId" class="text-danger"></span>
+                        </div>
+
+                        <!-- Phạm vi giá -->
+                        <div class="col-md-6">
+                            <label asp-for="PriceRange" class="form-label fw-bold text-dark">
+                                <i class="fas fa-dollar-sign me-2 text-success"></i>Phạm Vi Giá Vé
+                            </label>
+                            <input asp-for="PriceRange" class="form-control form-control-lg" placeholder="VD: 800.000 - 2.500.000 VND" />
+                            <span asp-validation-for="PriceRange" class="text-danger"></span>
+                        </div>
+
+                        <!-- Mô tả -->
+                        <div class="col-12">
+                            <label asp-for="Description" class="form-label fw-bold text-dark">
+                                <i class="fas fa-align-left me-2 text-success"></i>Mô Tả Sự Kiện
+                            </label>
+                            <textarea asp-for="Description" class="form-control" rows="6" placeholder="Mô tả chi tiết về sự kiện, nghệ sĩ biểu diễn, nội dung chương trình..."></textarea>
+                            <span asp-validation-for="Description" class="text-danger"></span>
+                        </div>
+
+                        <!-- Hình ảnh -->
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold text-dark">
+                                <i class="fas fa-image me-2 text-success"></i>Hình Ảnh Sự Kiện
+                            </label>
+                            <input type="file" name="imageFile" class="form-control form-control-lg" accept="image/*" />
+                            <div class="form-text">Định dạng: JPG, PNG. Kích thước khuyến nghị: 1200x800px</div>
+                        </div>
+
+                        <!-- Nổi bật & Số lượng vé -->
+                        <div class="col-md-3">
+                            <div class="form-check form-switch mt-4">
+                                <input asp-for="IsFeatured" class="form-check-input" type="checkbox" id="isFeaturedSwitch" />
+                                <label class="form-check-label fw-bold" for="isFeaturedSwitch">Sự kiện nổi bật</label>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label asp-for="Stock" class="form-label fw-bold text-dark">
+                                <i class="fas fa-ticket-alt me-2 text-success"></i>Tổng Số Vé
+                            </label>
+                            <input asp-for="Stock" type="number" class="form-control form-control-lg" min="1" />
+                            <span asp-validation-for="Stock" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <hr class="my-5" />
+
+                    <!-- Nút hành động -->
+                    <div class="d-grid d-md-flex justify-content-md-end gap-3">
+                        <a asp-action="Index" class="btn btn-secondary btn-lg px-5">
+                            <i class="fas fa-arrow-left me-2"></i>Hủy
+                        </a>
+                        <button type="submit" class="btn btn-success btn-lg px-5">
+                            <i class="fas fa-save me-2"></i>Tạo Sự Kiện
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="card-footer text-center text-muted">
+                <small>
+                    <i class="fas fa-info-circle me-1"></i>
+                    Sự kiện sau khi tạo sẽ được Admin duyệt trước khi hiển thị công khai.
+                </small>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // Preview hình ảnh (tùy chọn nâng cao)
+        document.querySelector('input[type="file"]').addEventListener('change', function(e) {
+            if (e.target.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(ev) {
+                    let preview = document.getElementById('imagePreview');
+                    if (!preview) {
+                        preview = document.createElement('img');
+                        preview.id = 'imagePreview';
+                        preview.className = 'img-fluid rounded mt-3';
+                        preview.style.maxHeight = '300px';
+                        e.target.parentNode.appendChild(preview);
+                    }
+                    preview.src = ev.target.result;
+                };
+                reader.readAsDataURL(e.target.files[0]);
+            }
+        });
+    </script>
+}

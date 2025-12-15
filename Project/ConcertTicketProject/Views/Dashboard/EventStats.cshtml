@@ -1,0 +1,173 @@
+﻿@model ConcertTicketProject.ViewModels.EventStatisticsViewModel
+@{
+    Layout = "_OrganizationLayout";
+    ViewData["Title"] = "Thống Kê Sự Kiện - " + Model.Event.Name;
+}
+
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <h2 class="fw-bold text-success"><i class="fas fa-chart-bar me-2"></i>Thống Kê Sự Kiện</h2>
+                <h4 class="text-primary">@Model.Event.Name</h4>
+                <p class="text-muted">
+                    <i class="fas fa-calendar me-1"></i> @Model.Event.Date.ToString("dd/MM/yyyy HH:mm") |
+                    <i class="fas fa-map-marker-alt me-1"></i> @Model.Event.Venue
+                </p>
+            </div>
+            <a asp-action="Index" class="btn btn-outline-secondary btn-lg">
+                <i class="fas fa-arrow-left me-2"></i>Quay Lại
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Tổng quan thống kê -->
+@{
+    var sellRate = Model.Event.Stock > 0
+        ? Math.Round((double)Model.TotalTicketsSold * 100 / Model.Event.Stock, 1)
+        : 0.0;
+
+    double avgRating = 0.0;
+    if (Model.Event.Reviews != null && Model.Event.Reviews.Any())
+    {
+        avgRating = Math.Round(Model.Event.Reviews.Average(r => r.Rating).GetValueOrDefault(), 1);
+    }
+}
+
+<div class="row g-4 mb-5">
+    <div class="col-md-3">
+        <div class="card text-white bg-success shadow">
+            <div class="card-body text-center">
+                <i class="fas fa-ticket-alt fa-3x mb-3 opacity-75"></i>
+                <h5>Vé Đã Bán</h5>
+                <h2 class="mb-0">@Model.TotalTicketsSold</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-primary shadow">
+            <div class="card-body text-center">
+                <i class="fas fa-dollar-sign fa-3x mb-3 opacity-75"></i>
+                <h5>Tổng Doanh Thu</h5>
+                <h2 class="mb-0">@Model.TotalRevenue.ToString("N0") VND</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-info shadow">
+            <div class="card-body text-center">
+                <i class="fas fa-percentage fa-3x mb-3 opacity-75"></i>
+                <h5>Tỷ Lệ Bán</h5>
+                <h2 class="mb-0">@sellRate.ToString("F1")%</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-warning shadow">
+            <div class="card-body text-center">
+                <i class="fas fa-star fa-3x mb-3 opacity-75"></i>
+                <h5>Đánh Giá Trung Bình</h5>
+                <h2 class="mb-0">@avgRating <small>/5</small></h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Biểu đồ doanh thu theo thời gian -->
+    <div class="col-lg-8 mb-4">
+        <div class="card shadow border-0">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="fas fa-chart-line me-2"></i>Doanh Thu Theo Thời Gian</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="revenueChart" height="120"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loại vé bán chạy nhất -->
+    <div class="col-lg-4 mb-4">
+        <div class="card shadow border-0">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0"><i class="fas fa-trophy me-2"></i>Loại Vé Bán Chạy</h5>
+            </div>
+            <div class="card-body">
+                @if (Model.TicketTypeSales != null && Model.TicketTypeSales.Any())
+                {
+                    foreach (var type in Model.TicketTypeSales.OrderByDescending(t => t.Sold))
+                    {
+                        var percent = Model.TotalTicketsSold > 0 ? Math.Round((double)type.Sold * 100 / Model.TotalTicketsSold, 1) : 0;
+                        <div class="mb-4">
+                            <div class="d-flex justify-content-between mb-2">
+                                <strong>@type.Type</strong>
+                                <span>@type.Sold vé (@percent%)</span>
+                            </div>
+                            <div class="progress" style="height: 28px;">
+                                <div class="progress-bar @(type.Type.Contains("VIP") ? "bg-danger" : type.Type.Contains("Premium") ? "bg-warning" : "bg-info") fw-bold text-white"
+                                     style="width: @percent%">
+                                    @type.Revenue.ToString("N0") VND
+                                </div>
+                            </div>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <p class="text-center text-muted py-4">Chưa có dữ liệu bán vé</p>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        const labels = @Html.Raw(Json.Serialize(Model.MonthlyRevenueLabels ?? new List<string> { "Tháng 1", "Tháng 2", "Tháng 3", "Tháng 4", "Tháng 5", "Tháng 6" }));
+        const dataValues = @Html.Raw(Json.Serialize(Model.MonthlyRevenueData ?? new List<decimal> { 0, 0, 0, 0, 0, 0 }));
+
+        const ctx = document.getElementById('revenueChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Doanh Thu (VND)',
+                    data: dataValues,
+                    borderColor: '#28a745',
+                    backgroundColor: 'rgba(40, 167, 69, 0.1)',
+                    tension: 0.4,
+                    fill: true,
+                    pointBackgroundColor: '#28a745',
+                    pointRadius: 6,
+                    pointHoverRadius: 8
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { position: 'top', labels: { font: { size: 14 } } },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return context.dataset.label + ': ' + context.parsed.y.toLocaleString() + ' VND';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function(value) {
+                                return value.toLocaleString() + ' VND';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+}

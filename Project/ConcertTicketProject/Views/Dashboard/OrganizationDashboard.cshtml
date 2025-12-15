@@ -1,0 +1,31 @@
+﻿@using ConcertTicketProject.Test
+@model IEnumerable<Event>
+@{
+    Layout = "_OrganizationLayout";
+}
+<h2>Quản Lý Sự Kiện</h2>
+<a asp-action="CreateEvent" class="btn btn-success mb-3">Tạo Sự Kiện Mới</a>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Tên</th>
+            <th>Ngày</th>
+            <th>Địa Điểm</th>
+            <th>Hành Động</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var evt in Model)
+        {
+            <tr>
+                <td>@evt.Name</td>
+                <td>@evt.Date.ToString("dd/MM/yyyy HH:mm")</td>
+                <td>@evt.Venue</td>
+                <td>
+                    <a asp-action="EditEvent" asp-route-id="@evt.Id" class="btn btn-primary">Chỉnh Sửa</a>
+                    <a asp-action="EventStats" asp-route-id="@evt.Id" class="btn btn-info">Xem Chart</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

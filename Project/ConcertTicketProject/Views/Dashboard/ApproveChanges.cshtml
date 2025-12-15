@@ -1,0 +1,49 @@
+﻿@model List<ConcertTicketProject.Test.EventChangeRequest>
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Duyệt Thay Đổi Sự Kiện";
+}
+
+<h2 class="fw-bold text-warning mb-4"><i class="fas fa-check-circle me-3"></i>Duyệt Yêu Cầu Thay Đổi</h2>
+<p class="text-muted mb-4">Có <strong>@Model.Count</strong> yêu cầu đang chờ duyệt</p>
+
+@if (Model.Any())
+{
+    foreach (var req in Model)
+    {
+        <div class="card shadow mb-4">
+            <div class="card-header bg-warning text-dark d-flex justify-content-between">
+                <strong>Yêu cầu từ Organization #@req.RequestedBy</strong>
+                <span><span>@req.RequestDate?.ToString("dd/MM/yyyy HH:mm") ?? "Chưa xác định"</span></span>
+            </div>
+            <div class="card-body">
+                <p><strong>Sự kiện:</strong> @req.Event.Name</p>
+                <p><strong>Lý do:</strong> @req.Reason</p>
+                @if (req.NewDate.HasValue)
+                {
+                    <p><strong>Ngày mới:</strong> @req.NewDate.Value.ToString("dd/MM/yyyy HH:mm")</p>
+                }
+                @if (!string.IsNullOrEmpty(req.NewVenue))
+                {
+                    <p><strong>Địa điểm mới:</strong> @req.NewVenue</p>
+                }
+            </div>
+            <div class="card-footer d-flex justify-content-end gap-2">
+                <form asp-action="ApproveChange" method="post" class="d-inline">
+                    <input type="hidden" name="requestId" value="@req.Id" />
+                    <button type="submit" name="approve" value="true" class="btn btn-success">Duyệt</button>
+                </form>
+                <form asp-action="ApproveChange" method="post" class="d-inline">
+                    <input type="hidden" name="requestId" value="@req.Id" />
+                    <button type="submit" name="approve" value="false" class="btn btn-danger">Từ Chối</button>
+                </form>
+            </div>
+        </div>
+    }
+}
+else
+{
+    <div class="alert alert-info text-center">
+        <i class="fas fa-check me-2"></i>Không có yêu cầu nào đang chờ duyệt.
+    </div>
+}

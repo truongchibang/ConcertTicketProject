@@ -19,7 +19,7 @@
         <div class="user-links d-flex align-items-center">
             @if (User.Identity.IsAuthenticated)
             {
-                <a href="/my-tickets" class="nav-link text-white mx-2">Vé của tôi</a>
+                <a href="/Customer/MyTickets"" class="nav-link text-white mx-2">Vé của tôi</a>
                 <a href="/account/logout" class="nav-link text-white mx-2">Đăng xuất</a>
             }
             else
@@ -27,7 +27,6 @@
                 <a href="/account/login" class="nav-link text-white mx-2">Đăng nhập</a>
                 <a href="/account/register" class="nav-link text-white mx-2">Đăng ký</a>
             }
-            <a href="/organizer/create-event" class="nav-link text-white mx-2">Tạo sự kiện</a>
         </div>
 
         <!-- Language Selector -->

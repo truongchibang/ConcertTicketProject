@@ -1,0 +1,82 @@
+﻿@model ConcertTicketProject.Test.Event
+@{
+    Layout = "_OrganizationLayout";
+    ViewData["Title"] = "Yêu Cầu Chỉnh Sửa Sự Kiện";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-9 col-xl-7">
+        <div class="card shadow-lg border-0 rounded-lg mt-4">
+            <div class="card-header bg-gradient bg-success text-white text-center py-4">
+                <h3 class="mb-0 fw-bold">
+                    <i class="fas fa-edit fa-lg me-3"></i>Yêu Cầu Chỉnh Sửa Sự Kiện
+                </h3>
+            </div>
+
+            <div class="card-body p-5">
+                <div class="alert alert-info text-center mb-5">
+                    <i class="fas fa-info-circle me-2"></i>
+                    <strong>@Model.Name</strong> – Bạn chỉ được thay đổi <strong>Ngày giờ</strong> và <strong>Địa điểm</strong>.
+                </div>
+
+                <div class="row g-3 mb-5 text-muted">
+                    <div class="col-md-6">
+                        <div class="p-3 bg-light rounded">
+                            <strong>Ngày giờ hiện tại:</strong><br />
+                            <span class="fs-5 text-dark">@Model.Date.ToString("dd/MM/yyyy HH:mm")</span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="p-3 bg-light rounded">
+                            <strong>Địa điểm hiện tại:</strong><br />
+                            <span class="fs-5 text-dark">@Model.Venue</span>
+                        </div>
+                    </div>
+                </div>
+
+                <form asp-action="EditEvent" method="post">
+                    <input type="hidden" asp-for="Id" />
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold text-success">
+                            <i class="fas fa-calendar-alt me-2"></i>Ngày Giờ Mới
+                        </label>
+                        <input name="newDate" type="datetime-local" class="form-control form-control-lg" />
+                        <div class="form-text">Để trống nếu không muốn thay đổi ngày giờ</div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold text-success">
+                            <i class="fas fa-map-marker-alt me-2"></i>Địa Điểm Mới
+                        </label>
+                        <input name="newVenue" class="form-control form-control-lg" placeholder="Ví dụ: Nhà hát Lớn Hà Nội" />
+                        <div class="form-text">Để trống nếu không muốn thay đổi địa điểm</div>
+                    </div>
+
+                    <div class="mb-5">
+                        <label class="form-label fw-bold text-success">
+                            <i class="fas fa-comment-dots me-2"></i>Lý Do Thay Đổi <span class="text-danger">*</span>
+                        </label>
+                        <textarea name="reason" class="form-control" rows="6" placeholder="Vui lòng giải thích rõ lý do (bắt buộc)" required></textarea>
+                    </div>
+
+                    <div class="d-grid d-md-flex justify-content-md-end gap-3">
+                        <a asp-action="Index" class="btn btn-outline-secondary btn-lg px-5">
+                            <i class="fas fa-times me-2"></i>Hủy
+                        </a>
+                        <button type="submit" class="btn btn-success btn-lg px-5 shadow">
+                            <i class="fas fa-paper-plane me-2"></i>Gửi Yêu Cầu
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="card-footer bg-light text-center">
+                <small class="text-muted">
+                    <i class="fas fa-clock me-1"></i>
+                    Yêu cầu sẽ được Admin xem xét trong vòng 24-48 giờ.
+                </small>
+            </div>
+        </div>
+    </div>
+</div>

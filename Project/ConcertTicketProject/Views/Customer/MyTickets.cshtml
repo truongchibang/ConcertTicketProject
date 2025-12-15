@@ -1,0 +1,173 @@
+﻿@using System.Linq
+@model List<ConcertTicketProject.ViewModels.MyTicketOrderViewModel>
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Vé Của Tôi";
+}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+<style>
+    .ticket-card {
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+        .ticket-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+    .event-img {
+        height: 200px;
+        object-fit: cover;
+    }
+
+    .status-badge {
+        font-size: 0.9rem;
+        padding: 8px 15px;
+        border-radius: 50px;
+    }
+
+    .qr-placeholder {
+        width: 120px;
+        height: 120px;
+        background: #f8f9fa;
+        border: 2px dashed #dee2e6;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto;
+        border-radius: 10px;
+    }
+</style>
+
+<div class="container py-5">
+    <div class="text-center mb-5">
+        <h1 class="fw-bold text-primary mb-3"><i class="fas fa-ticket-alt fa-lg me-3"></i>Vé Của Tôi</h1>
+        <p class="lead text-muted">Quản lý tất cả vé sự kiện bạn đã đặt</p>
+    </div>
+
+    @if (Model.Any())
+    {
+        foreach (var order in Model)
+        {
+            <div class="card ticket-card mb-5">
+                <div class="row g-0">
+                    <!-- Hình ảnh sự kiện -->
+                    <div class="col-md-4">
+                        <img src="@order.EventImageUrl" alt="@order.EventName" class="img-fluid event-img" />
+                    </div>
+
+                    <!-- Thông tin vé -->
+                    <div class="col-md-8">
+                        <div class="card-body p-4">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <div>
+                                    <h3 class="fw-bold mb-1">@order.EventName</h3>
+                                    <p class="text-muted mb-2">
+                                        <i class="fas fa-calendar-alt me-2"></i>@order.EventDate.ToString("dddd, dd/MM/yyyy HH:mm")
+                                    </p>
+                                    <p class="text-muted mb-3">
+                                        <i class="fas fa-map-marker-alt me-2"></i>@order.EventVenue
+                                    </p>
+                                </div>
+                                <span class="status-badge @(order.Status == "Confirmed" ? "bg-success" : order.Status == "Pending" ? "bg-warning text-dark" : "bg-secondary")">
+                                    <i class="fas @(order.Status == "Confirmed" ? "fa-check-circle" : order.Status == "Pending" ? "fa-clock" : "fa-times-circle") me-2"></i>
+                                    @(order.Status == "Confirmed" ? "Đã thanh toán" : order.Status == "Pending" ? "Chờ thanh toán" : "Hủy")
+                                </span>
+                            </div>
+
+                            <hr class="my-4">
+
+                            <!-- Danh sách loại vé -->
+                            <div class="row">
+                                <div class="col-lg-8">
+                                    <h5 class="fw-bold mb-3"><i class="fas fa-list-ul me-2"></i>Chi Tiết Vé</h5>
+                                    <table class="table table-borderless align-middle">
+                                        <thead>
+                                            <tr class="text-muted">
+                                                <th>Loại Ghế</th>
+                                                <th>Số Lượng</th>
+                                                <th>Giá</th>
+                                                <th class="text-end">Thành Tiền</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach (var item in order.OrderItems)
+                                            {
+                                                <tr>
+                                                    <td><strong>@item.TicketType</strong></td>
+                                                    <td><span class="badge bg-light text-dark fs-6">@item.Quantity vé</span></td>
+                                                    <td>@item.Price.ToString("N0") VND</td>
+                                                    <td class="text-end fw-bold text-primary">@item.Subtotal.ToString("N0") VND</td>
+                                                </tr>
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <div class="col-lg-4">
+                                    <h5 class="fw-bold mb-3"><i class="fas fa-qrcode me-2"></i>Mã Vé (QR)</h5>
+                                    <div class="qr-placeholder">
+                                        <i class="fas fa-qrcode fa-3x text-muted"></i>
+                                    </div>
+                                    <p class="text-center mt-3 text-muted small">
+                                        Mã vé sẽ được gửi qua email sau khi thanh toán thành công
+                                    </p>
+                                </div>
+                            </div>
+
+                            <hr class="my-4">
+
+                            <!-- Tổng tiền -->
+                            <div class="d-flex justify-content-end align-items-center">
+                                <div class="text-end">
+                                    <p class="fs-5 mb-1">Mã đơn hàng: <strong>#@order.OrderId</strong></p>
+                                    <p class="fs-4 fw-bold text-success mb-0">
+                                        Tổng tiền: @order.TotalAmount.ToString("N0") VND
+                                    </p>
+                                    <small class="text-muted">Ngày đặt: @order.OrderDate.ToString("dd/MM/yyyy HH:mm")</small>
+                                </div>
+                            </div>
+
+                            <!-- Nút hành động -->
+                            <div class="mt-4 text-end">
+                                @if (order.Status == "Pending")
+                                {
+                                    <a asp-action="ContinuePayment" asp-controller="Checkout" asp-route-orderId="@order.OrderId" class="btn btn-warning btn-lg me-2">
+                                        <i class="fas fa-credit-card me-2"></i>Tiếp Tục Thanh Toán
+                                    </a>
+                                }
+                                <button class="btn btn-outline-primary btn-lg" onclick="window.print()">
+                                    <i class="fas fa-print me-2"></i>In Vé
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="text-center py-5">
+            <i class="fas fa-ticket-alt fa-5x text-muted mb-4"></i>
+            <h3 class="text-muted">Bạn chưa đặt vé nào</h3>
+            <p class="text-muted mb-4">Hãy khám phá các sự kiện hấp dẫn và đặt vé ngay!</p>
+            <a asp-action="Index" asp-controller="Home" class="btn btn-primary btn-lg">
+                <i class="fas fa-home me-2"></i>Quay Lại Trang Chủ
+            </a>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        window.print = function () {
+            window.print();
+        };
+    </script>
+}

@@ -1,0 +1,106 @@
+﻿@model List<ConcertTicketProject.Test.EventChangeRequest>
+
+@{
+    ViewData["Title"] = "Yêu Cầu Chỉnh Sửa Sự Kiện";
+    Layout = "_OrganizationLayout";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold text-success"><i class="fas fa-edit me-2"></i>Yêu Cầu Chỉnh Sửa Sự Kiện</h2>
+        <p class="text-muted">Theo dõi trạng thái các yêu cầu thay đổi ngày giờ hoặc địa điểm sự kiện của bạn</p>
+    </div>
+    <a asp-action="Index" asp-controller="Dashboard" class="btn btn-outline-secondary">
+        <i class="fas fa-arrow-left me-2"></i>Quay Lại Trang Chủ
+    </a>
+</div>
+
+@if (Model.Any())
+{
+    <div class="row g-4">
+        @foreach (var req in Model)
+        {
+            <div class="col-12">
+                <div class="card shadow border-0 h-100">
+                    <div class="card-header d-flex justify-content-between align-items-center
+                                @(req.Status == "Pending" ? "bg-warning text-dark" :
+                                                   req.Status == "Approved" ? "bg-success text-white" :
+                                                   "bg-danger text-white")">
+                <strong>Sự kiện: @req.Event.Name</strong>
+                <span class="badge bg-light text-dark fs-6">
+                    @req.RequestDate.HasValue ? @req.RequestDate.Value.ToString("dd/MM/yyyy HH:mm") : "Chưa xác định"
+                </span>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p><strong>Lý do:</strong> @req.Reason</p>
+                        @if (req.NewDate.HasValue)
+                                {
+                                    <p>
+                                        <strong>Ngày mới đề xuất:</strong>
+                                        <span class="text-primary fw-bold">
+                                            @req.NewDate.Value.ToString("dd/MM/yyyy HH:mm")
+                                        </span>
+                                    </p>
+                                }
+                                @if (!string.IsNullOrEmpty(req.NewVenue))
+                                {
+                                    <p>
+                                        <strong>Địa điểm mới đề xuất:</strong>
+                                        <span class="text-primary fw-bold">@req.NewVenue</span>
+                                    </p>
+                                }
+                        </div>
+                        <div class="col-md-6 text-md-end">
+                            <p class="mb-2"><strong>Trạng thái:</strong></p>
+                            <span class="badge fs-5
+                                        @(req.Status == "Pending" ? "bg-warning text-dark" :
+                                                                        req.Status == "Approved" ? "bg-success" :
+                                                                        "bg-danger")">
+                            @switch (req.Status)
+                                    {
+                                        case "Pending":
+                                            <i class="fas fa-clock me-1"></i> 
+                                            @("Đang chờ duyệt")
+                                            break;
+                                        case "Approved":
+                                            <i class="fas fa-check me-1"></i> 
+                                            @("Đã duyệt")
+                                            break;
+                                        case "Rejected":
+                                            <i class="fas fa-times me-1"></i> 
+                                            @("Bị từ chối")
+                                            break;
+                                        default:
+                                            @req.Status
+                                            break;
+                                    }
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    @* <div class="card-footer text-muted small">
+                        Gửi lúc: @req.RequestDate.HasValue? @req.RequestDate.Value.ToString("dd/MM/yyyy HH:mm") : "Chưa xác định"
+                        
+                        @if (req.Status != "Pending" && req.HasValue)
+                        {
+                            <span> • Xử lý lúc: @req.ApprovedAt.Value.ToString("dd/MM/yyyy HH:mm")</span>
+                        } 
+                    </div> *@
+                </div>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <div class="text-center py-5">
+        <i class="fas fa-file-alt fa-4x text-muted mb-4"></i>
+        <h4 class="text-muted">Chưa có yêu cầu chỉnh sửa nào</h4>
+        <p class="text-muted">Khi bạn gửi yêu cầu thay đổi ngày giờ hoặc địa điểm sự kiện, chúng sẽ hiển thị tại đây.</p>
+        <a asp-action="Index" asp-controller="Dashboard" class="btn btn-success mt-3">
+            <i class="fas fa-calendar-alt me-2"></i>Quản Lý Sự Kiện
+        </a>
+    </div>
+}
