@@ -1,0 +1,50 @@
+﻿@model ConcertTicketProject.Test.Order 
+
+@{
+    ViewData["Title"] = "Order Success";
+}
+
+<h2>Đặt hàng thành công!</h2>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
+<p>Cảm ơn bạn đã mua vé! Dưới đây là chi tiết đơn hàng của bạn:</p>
+
+<div class="order-details">
+    <h4>Thông tin đơn hàng</h4>
+    <p><strong>Mã đơn hàng:</strong> @Model.Id</p>
+    <p><strong>Ngày đặt:</strong> @Model.OrderDate.ToString("dd/MM/yyyy HH:mm")</p>
+    <p><strong>Tổng tiền:</strong> @Model.TotalAmount.ToString("N0") VND</p>
+    <p><strong>Trạng thái:</strong> @Model.Status</p>
+
+    <h4>Chi tiết vé</h4>
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Loại vé</th>
+                <th>Số lượng</th>
+                <th>Giá</th>
+                <th>Tổng phụ</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.OrderItems)
+            {
+                <tr>
+                    <td>@item.Ticket.Event.Name </td>
+                    <td>@item.Quantity</td>
+                    <td>@item.Price.ToString("N0") VND</td>
+                    <td>@(item.Price * item.Quantity).ToString("N0") VND</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <!-- If Event details are needed, fetch via repository or include in model -->
+    <!-- For simplicity, assuming Order has EventId or related data -->
+</div>
+
+<a href="@Url.Action("Index", "Home")" class="btn btn-primary">Quay về trang chủ</a>
