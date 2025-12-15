@@ -1,4 +1,4 @@
-﻿using ConcertTicketProject.Models;
+﻿using ConcertTicketProject.Test;
 using Microsoft.EntityFrameworkCore;
 using System.Collections.Generic;
 using System.Linq;
@@ -18,12 +18,12 @@ public class EventRepository : IEventRepository
         return await _context.Events.Where(e => e.IsDeleted == false && e.IsFeatured == true).OrderBy(e => e.Date).ToListAsync() ?? new List<Event>();
     }
 
-    public async Task<IEnumerable<Event>> GetNewEventsAsync(int count = 10)
+    public async Task<IEnumerable<Event>> GetNewEventsAsync(int count)
     {
         return await _context.Events.Where(e => e.IsDeleted == false).OrderByDescending(e => e.Date).Take(count).ToListAsync() ?? new List<Event>();
     }
 
-    public async Task<IEnumerable<Event>> GetBestSellersAsync(int count = 10)
+    public async Task<IEnumerable<Event>> GetBestSellersAsync(int count)
     {
         // Best-sellers by sales quantity (join OrderItems)
         var best = await (from e in _context.Events
@@ -41,73 +41,176 @@ public class EventRepository : IEventRepository
         return await _context.Categories.ToListAsync() ?? new List<Category>();
     }
 
-    public async Task<IEnumerable<Event>> GetSameCategoryEventsAsync(int categoryId, int count = 10)
+    public async Task<IEnumerable<Event>> GetSameCategoryEventsAsync(int? categoryId, int count)
     {
         return await _context.Events.Where(e => e.IsDeleted == false  && e.CategoryId == categoryId).OrderBy(e => e.Date).Take(count).ToListAsync() ?? new List<Event>();
     }
 
-    public async Task<IEnumerable<Event>> GetNewestRecommendationsAsync(int count = 10)
+    public async Task<IEnumerable<Event>> GetNewestRecommendationsAsync(int count)
     {
         return await GetNewEventsAsync(count);
     }
 
-    public async Task<IEnumerable<Event>> GetBestSellerRecommendationsAsync(int count = 10)
+    public async Task<IEnumerable<Event>> GetBestSellerRecommendationsAsync(int count)
     {
         return await GetBestSellersAsync(count);
     }
 
     public async Task<(IEnumerable<Event> Events, int TotalCount)> GetFilteredEventsAsync(string search, int categoryId, decimal minPrice, decimal maxPrice, string sortBy, int page, int pageSize)
     {
-        var query = _context.Events.Where(e => e.IsDeleted == false);
+        IQueryable<Event> query = _context.Events
+        .Where(e => e.IsDeleted == false);
 
         if (!string.IsNullOrEmpty(search))
-            query = query.Where(e => e.Name.Contains(search) || e.Description.Contains(search) || e.Venue.Contains(search));
-
-        if (categoryId > 0)
-            query = query.Where(e => e.CategoryId == categoryId);
-
-        // Workaround for CS0854: Move price filtering out of the expression tree
-        var eventsList = await query.ToListAsync();
-
-        if (minPrice > 0 || maxPrice > 0)
         {
-            eventsList = eventsList.Where(e =>
-            {
-                if (string.IsNullOrEmpty(e.PriceRange))
-                    return false;
-                var priceRange = e.PriceRange.Replace(" VND", "");
-                var parts = priceRange.Split('-');
-                if (parts.Length == 2 &&
-                    decimal.TryParse(parts[0].Replace(".", ""), out var eventMin) &&
-                    decimal.TryParse(parts[1].Replace(".", ""), out var eventMax))
-                {
-                    return (minPrice <= eventMax) && (maxPrice == 0 || maxPrice >= eventMin);
-                }
-                return false;
-            }).ToList();
+            search = search.ToLower();
+            query = query.Where(e =>
+                e.Name.ToLower().Contains(search) ||
+                e.Description.ToLower().Contains(search) ||
+                e.Venue.ToLower().Contains(search));
         }
 
-        // Sorting
-        eventsList = sortBy switch
+        if (categoryId > 0)
         {
-            "DateAsc" => eventsList.OrderBy(e => e.Date).ToList(),
-            "DateDesc" => eventsList.OrderByDescending(e => e.Date).ToList(),
-            "Popular" => eventsList.OrderByDescending(e =>
-                _context.OrderItems
-                    .Where(oi => _context.Tickets
-                        .Where(t => t.EventId == e.Id)
-                        .Select(t => t.Id)
-                        .ToList() // Materialize to List<int>
-                        .Contains(oi.TicketId ?? 0) // Handle nullable TicketId
-                    )
-                    .Sum(oi => oi.Quantity)
-            ).ToList(),
-            _ => eventsList.OrderBy(e => e.Date).ToList()
+            query = query.Where(e => e.CategoryId == categoryId);
+        }
+
+        if (minPrice > 0 || (maxPrice > 0 && maxPrice < decimal.MaxValue))
+        {
+            query = query.Where(e => e.Tickets.Any(t =>
+                t.Price >= (minPrice > 0 ? minPrice : t.Price) &&
+                (maxPrice > 0 ? t.Price <= maxPrice : true)));
+        }
+
+        var totalCount = await query.CountAsync();
+
+        query = sortBy switch
+        {
+            "DateAsc" => query.OrderBy(e => e.Date),
+            "DateDesc" => query.OrderByDescending(e => e.Date),
+            "PriceAsc" => query.OrderBy(e => e.Tickets.Min(t => t.Price)),
+            "PriceDesc" => query.OrderByDescending(e => e.Tickets.Max(t => t.Price)),
+            "Popular" => query.OrderByDescending(e =>
+                e.Tickets.Sum(t => t.OrderItems.Sum(oi => oi.Quantity))),
+            _ => query.OrderBy(e => e.Date)
         };
 
-        var total = eventsList.Count;
-        var pagedEvents = eventsList.Skip((page - 1) * pageSize).Take(pageSize).ToList();
+        var events = await query
+            .Include(e => e.Tickets) 
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
+            .ToListAsync();
 
-        return (pagedEvents, total);
+        return (events, totalCount);
+    }
+
+    public async Task<List<Event>> GetEventsByOrganizationAsync(int userId)
+    {
+        return await _context.Events.Where(e => e.IsDeleted == false && e.UserId == userId).OrderBy(e => e.Date).ToListAsync() ?? new List<Event>();
+    }
+
+    public Task UpdateEventAsync(int id, DateTime newDate, string newVenue, string reason, int userId)
+    {
+        var eventChangeRequest = new EventChangeRequest
+        {
+            EventId = id,
+            NewDate = newDate,
+            NewVenue = newVenue,
+            Reason = reason,
+            RequestedBy = userId,
+            RequestDate = DateTime.Now,
+            Status = "Pending"
+        };
+        _context.EventChangeRequests.Add(eventChangeRequest);
+        return _context.SaveChangesAsync();
+    }
+
+    public Task<List<EventChangeRequest>> GetPendingChangesAsync() 
+    { 
+        return _context.EventChangeRequests
+            .Where(ecr => ecr.Status == "Pending")
+            .Include(ecr => ecr.Event)
+            .ToListAsync();
+    }
+
+    public async Task ApproveChangeAsync(int requestId, int adminId)
+    {
+        var changeRequest = await _context.EventChangeRequests
+            .Include(r => r.Event)
+            .FirstOrDefaultAsync(r => r.Id == requestId);
+
+        if (changeRequest == null) return;
+
+        if (changeRequest.Event != null)
+        {
+            if (changeRequest.NewDate.HasValue)
+            {
+                changeRequest.Event.Date = changeRequest.NewDate.Value;
+            }
+            if (!string.IsNullOrEmpty(changeRequest.NewVenue))
+            {
+                changeRequest.Event.Venue = changeRequest.NewVenue;
+            }
+        }
+
+        changeRequest.Status = "Approved";
+        changeRequest.ApprovedBy = adminId;
+
+        _context.AuditLogs.Add(new AuditLog
+        {
+            UserId = adminId,
+            Action = "Approve Event Change",
+            EntityName = $"EventChangeRequest {requestId}",
+            Timestamp = DateTime.Now 
+        });
+
+        await _context.SaveChangesAsync();
+    }
+
+    public async Task RejectChangeAsync(int requestId, int adminId)
+    {
+        var changeRequest = await _context.EventChangeRequests
+            .FirstOrDefaultAsync(r => r.Id == requestId);
+
+        if (changeRequest == null) return;
+
+        changeRequest.Status = "Rejected";
+        changeRequest.ApprovedBy = adminId; 
+
+        _context.AuditLogs.Add(new AuditLog
+        {
+            UserId = adminId,
+            Action = "Reject Event Change",
+            EntityName = $"EventChangeRequest {requestId}",
+            Timestamp = DateTime.Now  
+        });
+
+        await _context.SaveChangesAsync();
+    }
+
+    public Task CreateEventAsync(Event evnt, int userId)
+    {
+        evnt.UserId = userId;
+        evnt.IsDeleted = false;
+        _context.Events.Add(evnt);
+        return _context.SaveChangesAsync();
+    }
+
+    public async Task<List<EventChangeRequest>> GetChangeRequestsByOrganizationAsync(int userId)
+    {
+        return await _context.EventChangeRequests
+        .Where(r => r.RequestedBy == userId)
+        .Include(r => r.Event)
+        .OrderByDescending(r => r.RequestDate)
+        .ToListAsync();
+    }
+
+    public Task<Event> GetEventByIdAsync(int eventId)
+    {
+        var ev = _context.Events
+            .Include(e => e.Tickets)
+            .Include(e => e.Reviews)
+            .FirstOrDefaultAsync(e => e.Id == eventId && e.IsDeleted == false);
+        return ev;
     }
 }
