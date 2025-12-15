@@ -345,7 +345,6 @@ C:\Users\bangc\OneDrive\Máy tính\Tài liệu - FPT University\Kì 7\PRN222\Con
 C:\Users\bangc\OneDrive\Máy tính\Tài liệu - FPT University\Kì 7\PRN222\ConcertTicketProject\Project\ConcertTicketProject\obj\Debug\net8.0\staticwebassets.build.json.cache
 C:\Users\bangc\OneDrive\Máy tính\Tài liệu - FPT University\Kì 7\PRN222\ConcertTicketProject\Project\ConcertTicketProject\obj\Debug\net8.0\staticwebassets.development.json
 C:\Users\bangc\OneDrive\Máy tính\Tài liệu - FPT University\Kì 7\PRN222\ConcertTicketProject\Project\ConcertTicketProject\obj\Debug\net8.0\staticwebassets.build.endpoints.json
-C:\Users\bangc\OneDrive\Máy tính\Tài liệu - FPT University\Kì 7\PRN222\ConcertTicketProject\Project\ConcertTicketProject\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt
 C:\Users\bangc\OneDrive\Máy tính\Tài liệu - FPT University\Kì 7\PRN222\ConcertTicketProject\Project\ConcertTicketProject\obj\Debug\net8.0\ConcertT.749D2B1B.Up2Date
 C:\Users\bangc\OneDrive\Máy tính\Tài liệu - FPT University\Kì 7\PRN222\ConcertTicketProject\Project\ConcertTicketProject\obj\Debug\net8.0\ConcertTicketProject.dll
 C:\Users\bangc\OneDrive\Máy tính\Tài liệu - FPT University\Kì 7\PRN222\ConcertTicketProject\Project\ConcertTicketProject\obj\Debug\net8.0\refint\ConcertTicketProject.dll
@@ -354,3 +353,6 @@ C:\Users\bangc\OneDrive\Máy tính\Tài liệu - FPT University\Kì 7\PRN222\Con
 C:\Users\bangc\OneDrive\Máy tính\Tài liệu - FPT University\Kì 7\PRN222\ConcertTicketProject\Project\ConcertTicketProject\obj\Debug\net8.0\ref\ConcertTicketProject.dll
 C:\Users\bangc\OneDrive\Máy tính\Tài liệu - FPT University\Kì 7\PRN222\ConcertTicketProject\Project\ConcertTicketProject\bin\Debug\net8.0\CloudinaryDotNet.dll
 C:\Users\bangc\OneDrive\Máy tính\Tài liệu - FPT University\Kì 7\PRN222\ConcertTicketProject\Project\ConcertTicketProject\bin\Debug\net8.0\Newtonsoft.Json.dll
+C:\Users\bangc\OneDrive\Máy tính\Tài liệu - FPT University\Kì 7\PRN222\ConcertTicketProject\Project\ConcertTicketProject\bin\Debug\net8.0\BCrypt.Net-Next.dll
+C:\Users\bangc\OneDrive\Máy tính\Tài liệu - FPT University\Kì 7\PRN222\ConcertTicketProject\Project\ConcertTicketProject\bin\Debug\net8.0\Microsoft.AspNetCore.Authentication.Google.dll
+C:\Users\bangc\OneDrive\Máy tính\Tài liệu - FPT University\Kì 7\PRN222\ConcertTicketProject\Project\ConcertTicketProject\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt

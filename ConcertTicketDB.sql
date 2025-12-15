@@ -52,6 +52,7 @@ CREATE TABLE Events (
     ImageUrl NVARCHAR(500) NULL,
     IsFeatured BIT DEFAULT 0,
     Stock INT NOT NULL,
+	UserId INT FOREIGN KEY REFERENCES Users(Id),
     CategoryId INT FOREIGN KEY REFERENCES Categories(Id),
     IsDeleted BIT DEFAULT 0
 );
@@ -113,6 +114,15 @@ CREATE TABLE AuditLogs (
 );
 GO
 
+CREATE TABLE ResetTokens (
+    Id INT PRIMARY KEY IDENTITY(1,1),
+    UserId INT FOREIGN KEY REFERENCES Users(Id),
+    Token NVARCHAR(255) UNIQUE NOT NULL,
+    ExpiryDate DATETIME NOT NULL,
+    Used BIT DEFAULT 0
+);
+GO
+
 -- Chèn dữ liệu (mở rộng)
 
 -- Categories (8 entries)
@@ -124,18 +134,33 @@ GO
 
 INSERT INTO Role (Id, Descript) Values
 (1,N'Admin'),
-(2,N'Staff'),
+(2,N'Organization'),
 (3,N'Customer');
 GO
 
+ALTER TABLE Users ADD IsActive BIT DEFAULT 1;
+GO
+
+CREATE TABLE EventChangeRequests (
+    Id INT PRIMARY KEY IDENTITY,
+    EventId INT FOREIGN KEY REFERENCES Events(Id),
+    NewDate DATETIME NULL,
+    NewVenue NVARCHAR(255) NULL,
+    Reason NVARCHAR(MAX) NULL,
+    Status NVARCHAR(50) DEFAULT 'Pending', -- Pending, Approved, Rejected
+    RequestedBy INT FOREIGN KEY REFERENCES Users(Id),
+    ApprovedBy INT FOREIGN KEY REFERENCES Users(Id) NULL,
+    RequestDate DATETIME DEFAULT GETDATE()
+);
+GO
 
 -- Users (17 entries, all with bcrypt hash for '123456789@')
-DECLARE @hash NVARCHAR(255) = N'$2b$10$N9qo8uLOickgx2ZMRZoMyeIjZAgc4x0V1ZHPCX/8sMKRDZSaZMjaR';
+DECLARE @hash NVARCHAR(255) = N'$2a$12$Mq7pxh7xdOrn0ZLbYzyJq..QmufIRLdZo/S5hBW/gUedlCpBQJsP6';
 INSERT INTO Users (Email, PasswordHash, RoleId, LoginHistory) VALUES 
 (N'admin@concert.vn', @hash, 1, N'[{"time":"2025-12-01"}]'),
-(N'staff1@concert.vn', @hash, 2, N'[{"time":"2025-12-02"}]'),
-(N'staff2@concert.vn', @hash, 2, N'[{"time":"2025-12-03"}]'),
-(N'staff3@concert.vn', @hash, 2, N'[{"time":"2025-12-04"}]'),
+(N'organization1@concert.vn', @hash, 2, N'[{"time":"2025-12-02"}]'),
+(N'organization2@concert.vn', @hash, 2, N'[{"time":"2025-12-03"}]'),
+(N'organization3@concert.vn', @hash, 2, N'[{"time":"2025-12-04"}]'),
 (N'customer1@concert.vn', @hash, 3, N'[{"time":"2025-12-05"}]'),
 (N'customer2@concert.vn', @hash, 3, N'[{"time":"2025-12-06"}]'),
 (N'customer3@concert.vn', @hash, 3, N'[{"time":"2025-12-07"}]'),
@@ -152,24 +177,24 @@ INSERT INTO Users (Email, PasswordHash, RoleId, LoginHistory) VALUES
 GO
 
 -- Events (17 entries)
-INSERT INTO Events (Name, Date, Venue, Description, PriceRange, ImageUrl, IsFeatured, Stock, CategoryId) VALUES 
-(N'Anh Trai Vượt Ngàn Chông Gai Live Concert', '2025-12-15 19:00:00', N'Sân vận động Quân khu 7, TP. Hồ Chí Minh', N'Concert live từ chương trình truyền hình nổi tiếng với các anh trai tài năng như Tự Long, Thanh Duy.', N'800.000 - 2.500.000 VND', N'https://example.com/images/anh-trai.jpg', 1, 500, 1),
-(N'Anh Trai Say Hi Tour 2025', '2025-12-20 20:00:00', N'Nhà hát Lớn Hà Nội, Hà Nội', N'Show ca nhạc vui nhộn với các nghệ sĩ trẻ, mang đến năng lượng tích cực.', N'500.000 - 1.500.000 VND', N'https://example.com/images/say-hi.jpg', 0, 300, 1),
-(N'Chị Đẹp Đạp Gió Rẽ Sóng Finale', '2026-01-10 18:30:00', N'Cung Văn hóa Hữu nghị Việt Xô, Hà Nội', N'Concert kết thúc mùa với các chị đẹp như Hồ Ngọc Hà, Hoàng Thùy Linh.', N'600.000 - 2.000.000 VND', N'https://example.com/images/chi-dep.jpg', 1, 400, 1),
-(N'Em Xinh Say Hi Music Night', '2026-01-15 19:30:00', N'Sân khấu ngoài trời Đà Nẵng, Đà Nẵng', N'Sự kiện âm nhạc dành cho giới trẻ với các ca sĩ mới nổi.', N'400.000 - 1.200.000 VND', N'https://example.com/images/em-xinh.jpg', 0, 200, 1),
-(N'G-Dragon Übermensch World Tour 2025', '2025-12-25 20:00:00', N'Sân vận động Mỹ Đình, Hà Nội', N'Tour diễn của ngôi sao K-Pop G-Dragon tại Việt Nam.', N'1.000.000 - 3.000.000 VND', N'https://example.com/images/g-dragon.jpg', 1, 1000, 2),
-(N'Waterbomb Ho Chi Minh City 2025', '2026-02-01 17:00:00', N'Công viên Tao Đàn, TP. Hồ Chí Minh', N'Lễ hội âm nhạc EDM với nước phun và DJ quốc tế.', N'700.000 - 2.200.000 VND', N'https://example.com/images/waterbomb.jpg', 1, 600, 3),
-(N'Y-CONCERT - Đại Nhạc Hội', '2026-03-05 16:00:00', N'Trung tâm Triển lãm Việt Nam, Hà Nội', N'Concert dài nhất Việt Nam với 55 nghệ sĩ như Jun Phạm, SOOBIN.', N'500.000 - 1.800.000 VND', N'https://example.com/images/y-concert.jpg', 0, 800, 1),
-(N'V Concert - Rạng Rỡ Việt Nam', '2026-04-10 19:00:00', N'Đông Anh, Hà Nội', N'Đại nhạc hội quốc gia với Hà Anh Tuấn, Đen, Noo Phước Thịnh.', N'600.000 - 2.000.000 VND', N'https://example.com/images/v-concert.jpg', 1, 700, 4),
-(N'8Wonder Winter Festival Symphony of the Stars', '2025-12-06 18:00:00', N'Vietnam Exhibition Center, Hà Nội', N'Lễ hội âm nhạc quốc tế với Alicia Keys, Vân Mai Hương và các sao.', N'1.000.000 - 4.000.000 VND', N'https://example.com/images/8wonder.jpg', 1, 2000, 8),
-(N'OneRepublic The Artificial Paradise Tour', '2025-01-24 20:00:00', N'Cung Văn hóa Hữu nghị Việt Xô, Hà Nội', N'Tour diễn của ban nhạc pop rock quốc tế OneRepublic.', N'800.000 - 3.000.000 VND', N'https://example.com/images/onerepublic.jpg', 1, 800, 8),
-(N'OneRepublic The Artificial Paradise Tour', '2025-01-26 20:00:00', N'Saigon Exhibition and Convention Center, TP. Hồ Chí Minh', N'Tour diễn của ban nhạc pop rock quốc tế OneRepublic.', N'800.000 - 3.000.000 VND', N'https://example.com/images/onerepublic2.jpg', 1, 800, 8),
-(N'2NE1 ASIA TOUR WELCOME BACK Day 1', '2025-02-15 19:00:00', N'Saigon Exhibition and Convention Center, TP. Hồ Chí Minh', N'Tour reunion của nhóm K-Pop huyền thoại 2NE1.', N'1.000.000 - 3.500.000 VND', N'https://example.com/images/2ne1.jpg', 1, 1000, 2),
-(N'2NE1 ASIA TOUR WELCOME BACK Day 2', '2025-02-16 19:00:00', N'Saigon Exhibition and Convention Center, TP. Hồ Chí Minh', N'Tour reunion của nhóm K-Pop huyền thoại 2NE1.', N'1.000.000 - 3.500.000 VND', N'https://example.com/images/2ne1-2.jpg', 1, 1000, 2),
-(N'BABYMONSTER HELLO MONSTERS World Tour', '2025-05-31 19:00:00', N'Saigon Exhibition and Convention Center, TP. Hồ Chí Minh', N'Tour đầu tiên của nhóm K-Pop BABYMONSTER từ YG.', N'900.000 - 2.500.000 VND', N'https://example.com/images/babymonster.jpg', 1, 700, 2),
-(N'HYERI Fanmeeting Welcome to HYERI’s STUDIO', '2025-07-12 16:00:00', N'White Palace Pham Van Dong, TP. Hồ Chí Minh', N'Fanmeeting của nữ idol HYERI với các hoạt động tương tác.', N'500.000 - 1.500.000 VND', N'https://example.com/images/hyeri.jpg', 0, 400, 2),
-(N'Daesung D’s Wave Asia Tour', '2025-05-03 19:00:00', N'Military Zone 7 Indoor Sports Complex, TP. Hồ Chí Minh', N'Tour solo của Daesung từ Big Bang.', N'700.000 - 2.000.000 VND', N'https://example.com/images/daesung.jpg', 0, 500, 2),
-(N'Equation Festival 2026', '2026-04-03 10:00:00', N'Hòa Bình, Hòa Bình', N'Lễ hội âm nhạc đa thể loại với các nghệ sĩ quốc tế và địa phương.', N'500.000 - 1.500.000 VND', N'https://example.com/images/equation.jpg', 1, 1500, 3);
+INSERT INTO Events (Name, Date, Venue, Description, PriceRange, ImageUrl, IsFeatured, Stock,UserId, CategoryId) VALUES 
+(N'Anh Trai Vượt Ngàn Chông Gai Live Concert', '2025-12-15 19:00:00', N'Sân vận động Quân khu 7, TP. Hồ Chí Minh', N'Concert live từ chương trình truyền hình nổi tiếng với các anh trai tài năng như Tự Long, Thanh Duy.', N'800.000 - 2.500.000 VND', N'https://res.cloudinary.com/dsdwkvvzr/image/upload/v1765421231/concert-test/Eve1.jpg', 1, 500,2, 1),
+(N'Anh Trai Say Hi Tour 2025', '2025-12-20 20:00:00', N'Nhà hát Lớn Hà Nội, Hà Nội', N'Show ca nhạc vui nhộn với các nghệ sĩ trẻ, mang đến năng lượng tích cực.', N'500.000 - 1.500.000 VND', N'https://res.cloudinary.com/dsdwkvvzr/image/upload/v1765421314/concert-test/Eve2.jpg', 0, 300,2, 1),
+(N'Chị Đẹp Đạp Gió Rẽ Sóng Finale', '2026-01-10 18:30:00', N'Cung Văn hóa Hữu nghị Việt Xô, Hà Nội', N'Concert kết thúc mùa với các chị đẹp như Hồ Ngọc Hà, Hoàng Thùy Linh.', N'600.000 - 2.000.000 VND', N'https://res.cloudinary.com/dsdwkvvzr/image/upload/v1765421345/concert-test/Eve3.jpg', 1, 400,2, 1),
+(N'Em Xinh Say Hi Music Night', '2026-01-15 19:30:00', N'Sân khấu ngoài trời Đà Nẵng, Đà Nẵng', N'Sự kiện âm nhạc dành cho giới trẻ với các ca sĩ mới nổi.', N'400.000 - 1.200.000 VND', N'https://res.cloudinary.com/dsdwkvvzr/image/upload/v1765421381/concert-test/Eve4.jpg', 0, 200,2, 1),
+(N'G-Dragon Übermensch World Tour 2025', '2025-12-25 20:00:00', N'Sân vận động Mỹ Đình, Hà Nội', N'Tour diễn của ngôi sao K-Pop G-Dragon tại Việt Nam.', N'1.000.000 - 3.000.000 VND', N'https://res.cloudinary.com/dsdwkvvzr/image/upload/v1765421413/concert-test/Eve5.jpg', 1, 1000,3, 2),
+(N'Waterbomb Ho Chi Minh City 2025', '2026-02-01 17:00:00', N'Công viên Tao Đàn, TP. Hồ Chí Minh', N'Lễ hội âm nhạc EDM với nước phun và DJ quốc tế.', N'700.000 - 2.200.000 VND', N'https://res.cloudinary.com/dsdwkvvzr/image/upload/v1765421439/concert-test/Eve6.jpg', 1, 600,4, 3),
+(N'Y-CONCERT - Đại Nhạc Hội', '2026-03-05 16:00:00', N'Trung tâm Triển lãm Việt Nam, Hà Nội', N'Concert dài nhất Việt Nam với 55 nghệ sĩ như Jun Phạm, SOOBIN.', N'500.000 - 1.800.000 VND', N'https://res.cloudinary.com/dsdwkvvzr/image/upload/v1765421804/concert-test/Eve7.jpg', 0, 800,3, 1),
+(N'V Concert - Rạng Rỡ Việt Nam', '2026-04-10 19:00:00', N'Đông Anh, Hà Nội', N'Đại nhạc hội quốc gia với Hà Anh Tuấn, Đen, Noo Phước Thịnh.', N'600.000 - 2.000.000 VND', N'https://res.cloudinary.com/dsdwkvvzr/image/upload/v1765421832/concert-test/Eve8.jpg', 1, 700,2, 4),
+(N'8Wonder Winter Festival Symphony of the Stars', '2025-12-06 18:00:00', N'Vietnam Exhibition Center, Hà Nội', N'Lễ hội âm nhạc quốc tế với Alicia Keys, Vân Mai Hương và các sao.', N'1.000.000 - 4.000.000 VND', N'https://res.cloudinary.com/dsdwkvvzr/image/upload/v1765421777/concert-test/Eve9.jpg', 1, 2000,4, 8),
+(N'OneRepublic The Artificial Paradise Tour', '2025-01-24 20:00:00', N'Cung Văn hóa Hữu nghị Việt Xô, Hà Nội', N'Tour diễn của ban nhạc pop rock quốc tế OneRepublic.', N'800.000 - 3.000.000 VND', N'https://res.cloudinary.com/dsdwkvvzr/image/upload/v1765421618/concert-test/Eve10.jpg', 1, 800,4, 8),
+(N'OneRepublic The Artificial Paradise Tour', '2025-01-26 20:00:00', N'Saigon Exhibition and Convention Center, TP. Hồ Chí Minh', N'Tour diễn của ban nhạc pop rock quốc tế OneRepublic.', N'800.000 - 3.000.000 VND', N'https://res.cloudinary.com/dsdwkvvzr/image/upload/v1765421646/concert-test/Eve11.jpg', 1, 800,4, 8),
+(N'2NE1 ASIA TOUR WELCOME BACK Day 1', '2025-02-15 19:00:00', N'Saigon Exhibition and Convention Center, TP. Hồ Chí Minh', N'Tour reunion của nhóm K-Pop huyền thoại 2NE1.', N'1.000.000 - 3.500.000 VND', N'https://res.cloudinary.com/dsdwkvvzr/image/upload/v1765421721/concert-test/Eve12-13.jpg', 1, 1000,3, 2),
+(N'2NE1 ASIA TOUR WELCOME BACK Day 2', '2025-02-16 19:00:00', N'Saigon Exhibition and Convention Center, TP. Hồ Chí Minh', N'Tour reunion của nhóm K-Pop huyền thoại 2NE1.', N'1.000.000 - 3.500.000 VND', N'https://res.cloudinary.com/dsdwkvvzr/image/upload/v1765421721/concert-test/Eve12-13.jpg', 1, 1000,3, 2),
+(N'BABYMONSTER HELLO MONSTERS World Tour', '2025-05-31 19:00:00', N'Saigon Exhibition and Convention Center, TP. Hồ Chí Minh', N'Tour đầu tiên của nhóm K-Pop BABYMONSTER từ YG.', N'900.000 - 2.500.000 VND', N'https://res.cloudinary.com/dsdwkvvzr/image/upload/v1765421582/concert-test/Eve14.jpg', 1, 700,3, 2),
+(N'HYERI Fanmeeting Welcome to HYERI’s STUDIO', '2025-07-12 16:00:00', N'White Palace Pham Van Dong, TP. Hồ Chí Minh', N'Fanmeeting của nữ idol HYERI với các hoạt động tương tác.', N'500.000 - 1.500.000 VND', N'https://res.cloudinary.com/dsdwkvvzr/image/upload/v1765421562/concert-test/Eve15.jpg', 0, 400,4, 2),
+(N'Daesung D’s Wave Asia Tour', '2025-05-03 19:00:00', N'Military Zone 7 Indoor Sports Complex, TP. Hồ Chí Minh', N'Tour solo của Daesung từ Big Bang.', N'700.000 - 2.000.000 VND', N'https://res.cloudinary.com/dsdwkvvzr/image/upload/v1765421540/concert-test/Eve16.jpg', 0, 500,4, 2),
+(N'Equation Festival 2026', '2026-04-03 10:00:00', N'Hòa Bình, Hòa Bình', N'Lễ hội âm nhạc đa thể loại với các nghệ sĩ quốc tế và địa phương.', N'500.000 - 1.500.000 VND', N'https://res.cloudinary.com/dsdwkvvzr/image/upload/v1765421492/concert-test/Eve17.jpg', 1, 1500,4, 3);
 GO
 
 -- Tickets (3 per event, 51 entries)

@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace ConcertTicketProject.Models;
+namespace ConcertTicketProject.Test;
 
 public partial class Event
 {
@@ -23,13 +23,19 @@ public partial class Event
 
     public int Stock { get; set; }
 
+    public int? UserId { get; set; }
+
     public int? CategoryId { get; set; }
 
     public bool? IsDeleted { get; set; }
 
     public virtual Category? Category { get; set; }
 
+    public virtual ICollection<EventChangeRequest> EventChangeRequests { get; set; } = new List<EventChangeRequest>();
+
     public virtual ICollection<Review> Reviews { get; set; } = new List<Review>();
 
     public virtual ICollection<Ticket> Tickets { get; set; } = new List<Ticket>();
+
+    public virtual User? User { get; set; }
 }

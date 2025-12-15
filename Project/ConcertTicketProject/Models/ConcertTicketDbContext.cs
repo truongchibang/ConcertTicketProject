@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore;
 
-namespace ConcertTicketProject.Models;
+namespace ConcertTicketProject.Test;
 
 public partial class ConcertTicketDbContext : DbContext
 {
@@ -21,9 +21,13 @@ public partial class ConcertTicketDbContext : DbContext
 
     public virtual DbSet<Event> Events { get; set; }
 
+    public virtual DbSet<EventChangeRequest> EventChangeRequests { get; set; }
+
     public virtual DbSet<Order> Orders { get; set; }
 
     public virtual DbSet<OrderItem> OrderItems { get; set; }
+
+    public virtual DbSet<ResetToken> ResetTokens { get; set; }
 
     public virtual DbSet<Review> Reviews { get; set; }
 
@@ -43,14 +47,14 @@ public partial class ConcertTicketDbContext : DbContext
             optionsBuilder.UseSqlServer(ConnectionString);
         }
     }
-//#warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
-//    => optionsBuilder.UseSqlServer("Server=LAPTOP-E3K0NGUN\\SQLEXPRESS;uid=sa;password=sa;database=ConcertTicketDB;Encrypt=True;TrustServerCertificate=True;");
+    //#warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
+    //        => optionsBuilder.UseSqlServer("Server=LAPTOP-E3K0NGUN\\SQLEXPRESS;uid=sa;password=sa;database=ConcertTicketDB;Encrypt=True;TrustServerCertificate=True;");
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<AuditLog>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__AuditLog__3214EC0796B455B1");
+            entity.HasKey(e => e.Id).HasName("PK__AuditLog__3214EC071D1DB6EB");
 
             entity.Property(e => e.Action).HasMaxLength(50);
             entity.Property(e => e.EntityName).HasMaxLength(100);
@@ -58,19 +62,19 @@ public partial class ConcertTicketDbContext : DbContext
 
             entity.HasOne(d => d.User).WithMany(p => p.AuditLogs)
                 .HasForeignKey(d => d.UserId)
-                .HasConstraintName("FK__AuditLogs__UserI__5629CD9C");
+                .HasConstraintName("FK__AuditLogs__UserI__571DF1D5");
         });
 
         modelBuilder.Entity<Category>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__Categori__3214EC070D6F4442");
+            entity.HasKey(e => e.Id).HasName("PK__Categori__3214EC0736504F39");
 
             entity.Property(e => e.Name).HasMaxLength(100);
         });
 
         modelBuilder.Entity<Event>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__Events__3214EC07EC7EFCD3");
+            entity.HasKey(e => e.Id).HasName("PK__Events__3214EC0743231643");
 
             entity.Property(e => e.Date).HasColumnType("datetime");
             entity.Property(e => e.ImageUrl).HasMaxLength(500);
@@ -82,12 +86,42 @@ public partial class ConcertTicketDbContext : DbContext
 
             entity.HasOne(d => d.Category).WithMany(p => p.Events)
                 .HasForeignKey(d => d.CategoryId)
-                .HasConstraintName("FK__Events__Category__412EB0B6");
+                .HasConstraintName("FK__Events__Category__4222D4EF");
+
+            entity.HasOne(d => d.User).WithMany(p => p.Events)
+                .HasForeignKey(d => d.UserId)
+                .HasConstraintName("FK__Events__UserId__412EB0B6");
+        });
+
+        modelBuilder.Entity<EventChangeRequest>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("PK__EventCha__3214EC0794E531CB");
+
+            entity.Property(e => e.NewDate).HasColumnType("datetime");
+            entity.Property(e => e.NewVenue).HasMaxLength(255);
+            entity.Property(e => e.RequestDate)
+                .HasDefaultValueSql("(getdate())")
+                .HasColumnType("datetime");
+            entity.Property(e => e.Status)
+                .HasMaxLength(50)
+                .HasDefaultValue("Pending");
+
+            entity.HasOne(d => d.ApprovedByNavigation).WithMany(p => p.EventChangeRequestApprovedByNavigations)
+                .HasForeignKey(d => d.ApprovedBy)
+                .HasConstraintName("FK__EventChan__Appro__628FA481");
+
+            entity.HasOne(d => d.Event).WithMany(p => p.EventChangeRequests)
+                .HasForeignKey(d => d.EventId)
+                .HasConstraintName("FK__EventChan__Event__5FB337D6");
+
+            entity.HasOne(d => d.RequestedByNavigation).WithMany(p => p.EventChangeRequestRequestedByNavigations)
+                .HasForeignKey(d => d.RequestedBy)
+                .HasConstraintName("FK__EventChan__Reque__619B8048");
         });
 
         modelBuilder.Entity<Order>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__Orders__3214EC0743489106");
+            entity.HasKey(e => e.Id).HasName("PK__Orders__3214EC07C6D221DE");
 
             entity.Property(e => e.OrderDate).HasColumnType("datetime");
             entity.Property(e => e.Status).HasMaxLength(50);
@@ -96,46 +130,61 @@ public partial class ConcertTicketDbContext : DbContext
 
             entity.HasOne(d => d.User).WithMany(p => p.Orders)
                 .HasForeignKey(d => d.UserId)
-                .HasConstraintName("FK__Orders__UserId__47DBAE45");
+                .HasConstraintName("FK__Orders__UserId__48CFD27E");
         });
 
         modelBuilder.Entity<OrderItem>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__OrderIte__3214EC07B5F77D82");
+            entity.HasKey(e => e.Id).HasName("PK__OrderIte__3214EC0721ADF6A1");
 
             entity.Property(e => e.Price).HasColumnType("decimal(18, 2)");
 
             entity.HasOne(d => d.Order).WithMany(p => p.OrderItems)
                 .HasForeignKey(d => d.OrderId)
-                .HasConstraintName("FK__OrderItem__Order__4AB81AF0");
+                .HasConstraintName("FK__OrderItem__Order__4BAC3F29");
 
             entity.HasOne(d => d.Ticket).WithMany(p => p.OrderItems)
                 .HasForeignKey(d => d.TicketId)
-                .HasConstraintName("FK__OrderItem__Ticke__4BAC3F29");
+                .HasConstraintName("FK__OrderItem__Ticke__4CA06362");
+        });
+
+        modelBuilder.Entity<ResetToken>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("PK__ResetTok__3214EC07607712D7");
+
+            entity.HasIndex(e => e.Token, "UQ__ResetTok__1EB4F8176E2FF560").IsUnique();
+
+            entity.Property(e => e.ExpiryDate).HasColumnType("datetime");
+            entity.Property(e => e.Token).HasMaxLength(255);
+            entity.Property(e => e.Used).HasDefaultValue(false);
+
+            entity.HasOne(d => d.User).WithMany(p => p.ResetTokens)
+                .HasForeignKey(d => d.UserId)
+                .HasConstraintName("FK__ResetToke__UserI__5AEE82B9");
         });
 
         modelBuilder.Entity<Review>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__Reviews__3214EC0721C0312B");
+            entity.HasKey(e => e.Id).HasName("PK__Reviews__3214EC0723476DF1");
 
             entity.Property(e => e.Date).HasColumnType("datetime");
 
             entity.HasOne(d => d.Event).WithMany(p => p.Reviews)
                 .HasForeignKey(d => d.EventId)
-                .HasConstraintName("FK__Reviews__EventId__4E88ABD4");
+                .HasConstraintName("FK__Reviews__EventId__4F7CD00D");
 
             entity.HasOne(d => d.User).WithMany(p => p.Reviews)
                 .HasForeignKey(d => d.UserId)
-                .HasConstraintName("FK__Reviews__UserId__4F7CD00D");
+                .HasConstraintName("FK__Reviews__UserId__5070F446");
         });
 
         modelBuilder.Entity<Role>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__Role__3214EC079ED7F277");
+            entity.HasKey(e => e.Id).HasName("PK__Role__3214EC07C91BAEF1");
 
             entity.ToTable("Role");
 
-            entity.HasIndex(e => e.Descript, "UQ__Role__1F0664FD1CBA6A67").IsUnique();
+            entity.HasIndex(e => e.Descript, "UQ__Role__1F0664FD2F83756A").IsUnique();
 
             entity.Property(e => e.Id).ValueGeneratedNever();
             entity.Property(e => e.Descript).HasMaxLength(255);
@@ -143,23 +192,24 @@ public partial class ConcertTicketDbContext : DbContext
 
         modelBuilder.Entity<Ticket>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__Tickets__3214EC0717731B13");
+            entity.HasKey(e => e.Id).HasName("PK__Tickets__3214EC079EFD43F2");
 
             entity.Property(e => e.Price).HasColumnType("decimal(18, 2)");
             entity.Property(e => e.Type).HasMaxLength(100);
 
             entity.HasOne(d => d.Event).WithMany(p => p.Tickets)
                 .HasForeignKey(d => d.EventId)
-                .HasConstraintName("FK__Tickets__EventId__44FF419A");
+                .HasConstraintName("FK__Tickets__EventId__45F365D3");
         });
 
         modelBuilder.Entity<User>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__Users__3214EC07FED0908F");
+            entity.HasKey(e => e.Id).HasName("PK__Users__3214EC077B8D0C4F");
 
-            entity.HasIndex(e => e.Email, "UQ__Users__A9D1053497ECC158").IsUnique();
+            entity.HasIndex(e => e.Email, "UQ__Users__A9D105344F5049B8").IsUnique();
 
             entity.Property(e => e.Email).HasMaxLength(255);
+            entity.Property(e => e.IsActive).HasDefaultValue(true);
             entity.Property(e => e.PasswordHash).HasMaxLength(255);
 
             entity.HasOne(d => d.Role).WithMany(p => p.Users)
@@ -169,9 +219,9 @@ public partial class ConcertTicketDbContext : DbContext
 
         modelBuilder.Entity<Voucher>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__Vouchers__3214EC0771FC6DDC");
+            entity.HasKey(e => e.Id).HasName("PK__Vouchers__3214EC07EE11474F");
 
-            entity.HasIndex(e => e.Code, "UQ__Vouchers__A25C5AA7B374A387").IsUnique();
+            entity.HasIndex(e => e.Code, "UQ__Vouchers__A25C5AA7810EA6F8").IsUnique();
 
             entity.Property(e => e.Code).HasMaxLength(50);
             entity.Property(e => e.DiscountPercent).HasColumnType("decimal(5, 2)");

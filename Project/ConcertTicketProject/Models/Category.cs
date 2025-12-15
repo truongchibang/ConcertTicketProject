@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace ConcertTicketProject.Models;
+namespace ConcertTicketProject.Test;
 
 public partial class Category
 {
