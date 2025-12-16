@@ -1,0 +1,68 @@
+﻿@{
+    ViewData["Title"] = "Truy cập bị từ chối";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="text-center">
+                <i class="fas fa-ban fa-5x text-danger mb-4"></i>
+
+                <h1 class="display-4 fw-bold text-danger">Truy cập bị từ chối</h1>
+                <p class="lead text-muted mb-4">
+                    Bạn không có quyền truy cập trang này.
+                </p>
+                <p class="text-muted mb-5">
+                    Có thể bạn đang cố gắng vào khu vực dành cho <strong>Quản trị viên</strong> hoặc <strong>Tổ chức</strong>.
+                </p>
+
+                <div class="d-grid gap-3 d-md-flex justify-content-md-center">
+                    <a asp-action="Index" asp-controller="Home" class="btn btn-primary btn-lg px-5">
+                        <i class="fas fa-home me-2"></i>Về Trang Chủ
+                    </a>
+                    @if (User.Identity.IsAuthenticated)
+                    {
+                        <a asp-action="Logout" asp-controller="Account" class="btn btn-outline-secondary btn-lg px-5">
+                            <i class="fas fa-sign-out-alt me-2"></i>Đăng Xuất
+                        </a>
+                    }
+                    else
+                    {
+                        <a asp-action="Login" asp-controller="Account" class="btn btn-outline-success btn-lg px-5">
+                            <i class="fas fa-sign-in-alt me-2"></i>Đăng Nhập
+                        </a>
+                    }
+                </div>
+
+                @if (User.Identity.IsAuthenticated)
+                {
+                    <div class="mt-5 p-4 bg-light rounded">
+                        <p class="mb-2"><strong>Bạn đang đăng nhập với vai trò:</strong></p>
+                        @if (User.IsInRole("1"))
+                        {
+                            <p class="text-success"><i class="fas fa-user-shield me-2"></i>Quản trị viên (Admin)</p>
+                        }
+                        else if (User.IsInRole("2"))
+                        {
+                            <p class="text-warning"><i class="fas fa-building me-2"></i>Tổ chức (Organization)</p>
+                        }
+                        else if (User.IsInRole("3"))
+                        {
+                            <p class="text-info"><i class="fas fa-user me-2"></i>Khách hàng (Customer)</p>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .fa-ban {
+        opacity: 0.8;
+    }
+
+    .btn {
+        min-width: 200px;
+    }
+</style>

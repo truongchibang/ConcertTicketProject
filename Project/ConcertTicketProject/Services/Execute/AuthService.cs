@@ -1,5 +1,5 @@
 ﻿using BCrypt.Net;
-using ConcertTicketProject.Test;
+using ConcertTicketProject.ModelsProject;
 using ConcertTicketProject.Repository;
 using Microsoft.EntityFrameworkCore;
 using System;
@@ -59,6 +59,11 @@ namespace ConcertTicketProject.Services
             }
             if (BCrypt.Net.BCrypt.Verify(password, user.PasswordHash))
             {
+                if(user.IsActive == false)
+                {
+                    await LogAction(user.Id, "Login Failed", $"Inactive account login attempt from IP: {ip}");
+                    return null;
+                }
                 await LogAction(user.Id, "Login Success", $"IP: {ip}");
                 return user;
             }

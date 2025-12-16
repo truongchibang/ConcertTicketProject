@@ -1,9 +1,12 @@
 ﻿using ConcertTicketProject.Models;
+using ConcertTicketProject.Repository;
 using ConcertTicketProject.Services;
 using ConcertTicketProject.ViewModels;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authentication.Google;
+using Microsoft.AspNetCore.Authorization;
+
 
 //using Microsoft.AspNetCore.Authentication.Google;
 using Microsoft.AspNetCore.Mvc;
@@ -15,10 +18,12 @@ namespace ConcertTicketProject.Controllers
     public class AccountController : Controller
     {
         private readonly IAuthService _authService;
+        public readonly IResetTokenRepository _resetTokenRepository;
 
-        public AccountController(IAuthService authService)
+        public AccountController(IAuthService authService, IResetTokenRepository resetTokenRepository)
         {
             _authService = authService;
+            _resetTokenRepository = resetTokenRepository;
         }
 
         [HttpGet]
@@ -43,23 +48,20 @@ namespace ConcertTicketProject.Controllers
             var user = await _authService.Login(email, password, ip);
             if (user != null)
             {
-                // Tạo claims cho authentication
                 var claims = new List<Claim>
         {
             new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()),
             new Claim(ClaimTypes.Email, user.Email),
-            new Claim(ClaimTypes.Role, user.RoleId.ToString()) // "1" cho admin, "2" cho organization
+            new Claim(ClaimTypes.Role, user.RoleId.ToString())
         };
                 var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
                 var principal = new ClaimsPrincipal(identity);
-                // Sign in để set cookie (phải await)
                 await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, principal, new AuthenticationProperties
                 {
-                    IsPersistent = true, // Giữ cookie sau đóng browser
+                    IsPersistent = true,
                     ExpiresUtc = DateTimeOffset.UtcNow.AddHours(24)
                 });
-                HttpContext.Session.SetInt32("UserId", user.Id); // Sửa thành SetInt32 để khớp GetInt32
-                                                                 // Redirect ưu tiên ReturnUrl nếu an toàn, иначе dựa trên role
+                HttpContext.Session.SetInt32("UserId", user.Id); 
                 if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
                 {
                     return LocalRedirect(returnUrl);
@@ -72,6 +74,13 @@ namespace ConcertTicketProject.Controllers
                 }
             }
             ModelState.AddModelError("", "Sai email/mật khẩu hoặc khóa");
+            return View();
+        }
+
+        [HttpGet]
+        [AllowAnonymous]
+        public IActionResult AccessDenied()
+        {
             return View();
         }
 
@@ -124,6 +133,51 @@ namespace ConcertTicketProject.Controllers
             await _authService.SendResetPassword(model.Email);
             TempData["Success"] = "Link reset mật khẩu đã được gửi đến email của bạn";
             return View();
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> ResetPassword(string token)
+        {
+            if (string.IsNullOrEmpty(token))
+            {
+                TempData["Error"] = "Token không hợp lệ.";
+                return RedirectToAction("Login");
+            }
+
+            var resetToken = await _resetTokenRepository.GetValidTokenAsync(token);
+            if (resetToken == null)
+            {
+                TempData["Error"] = "Token không hợp lệ hoặc đã hết hạn.";
+                return RedirectToAction("Login");
+            }
+
+            var model = new ResetPasswordViewModel
+            {
+                Token = token
+            };
+
+            return View(model);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> ResetPassword(ResetPasswordViewModel model)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+
+            var result = await _authService.ResetPassword(model.Token, model.NewPassword);
+            if (result)
+            {
+                TempData["Success"] = "Đặt lại mật khẩu thành công! Bạn có thể đăng nhập với mật khẩu mới.";
+                return RedirectToAction("Login");
+            }
+            else
+            {
+                TempData["Error"] = "Token không hợp lệ hoặc đã hết hạn.";
+                return View(model);
+            }
         }
     }
 }

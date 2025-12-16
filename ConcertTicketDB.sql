@@ -123,6 +123,18 @@ CREATE TABLE ResetTokens (
 );
 GO
 
+IF OBJECT_ID('Reservations') IS NULL
+CREATE TABLE Reservations (
+    Id INT PRIMARY KEY IDENTITY(1,1),
+    UserId INT NOT NULL FOREIGN KEY REFERENCES Users(Id) ON DELETE CASCADE,
+    TicketId INT NOT NULL FOREIGN KEY REFERENCES Tickets(Id) ON DELETE CASCADE,
+    Quantity INT NOT NULL,
+    ReservedAt DATETIME NOT NULL DEFAULT GETDATE(),
+    ExpiresAt DATETIME NOT NULL,
+    OrderId INT NULL FOREIGN KEY REFERENCES Orders(Id) ON DELETE SET NULL
+);
+GO
+
 -- Chèn dữ liệu (mở rộng)
 
 -- Categories (8 entries)

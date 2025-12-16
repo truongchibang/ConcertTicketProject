@@ -1,4 +1,4 @@
-﻿using ConcertTicketProject.Test;
+﻿using ConcertTicketProject.ModelsProject;
 using ConcertTicketProject.ViewModels;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;

@@ -1,6 +1,7 @@
-﻿using ConcertTicketProject.Repository;
+﻿using ConcertTicketProject.ModelsProject;
+using ConcertTicketProject.Repository;
 using ConcertTicketProject.Services;
-using ConcertTicketProject.Test;
+using ConcertTicketProject.Services.Execute;
 using ConcertTicketProject.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -14,12 +15,14 @@ namespace ConcertTicketProject.Controllers
         private readonly IUserRepository _userRepository;
         private readonly IEventRepository _eventRepository;
         private readonly IStatisticsService _statisticsService;
+        private readonly ICloudinaryService _cloudinaryService;
 
-        public DashboardController(IUserRepository userRepository, IEventRepository eventRepository, IStatisticsService statisticsService)
+        public DashboardController(IUserRepository userRepository, IEventRepository eventRepository, IStatisticsService statisticsService, ICloudinaryService cloudinaryService)
         {
             _userRepository = userRepository;
             _eventRepository = eventRepository;
             _statisticsService = statisticsService;
+            _cloudinaryService = cloudinaryService;
         }
 
         public async Task<IActionResult> Index()
@@ -31,21 +34,21 @@ namespace ConcertTicketProject.Controllers
             }
             var userId = userIdNullable.Value;
             var user = await _userRepository.GetByIdAsync(userId);
-            if (user == null) // Thêm check nếu user không tồn tại (an toàn)
+            if (user == null)
             {
                 return RedirectToAction("Login", "Account");
             }
-            if (user.RoleId == 3) // Customer
+            if (user.RoleId == 3)
                 return RedirectToAction("Index", "Home");
-            if (user.RoleId == 1) // Admin
+            if (user.RoleId == 1)
                 return View("AdminDashboard", await _statisticsService.GetAdminDashboardAsync());
-            if (user.RoleId == 2) // Organization
+            if (user.RoleId == 2)
                 return View("OrganizationDashboard", await _eventRepository.GetEventsByOrganizationAsync(userId));
             return Forbid();
         }
 
         [HttpGet]
-        [Authorize(Roles = "2")] // Organization (RoleId 2)
+        [Authorize(Roles = "2")]
         public async Task<IActionResult> CreateEventAsync()
         {
             ViewBag.Categories = new SelectList(await _eventRepository.GetCategoriesAsync(), "Id", "Name");
@@ -54,15 +57,27 @@ namespace ConcertTicketProject.Controllers
 
         [HttpPost]
         [Authorize(Roles = "2")]
-        public async Task<IActionResult> CreateEvent(Event model)
+        public async Task<IActionResult> CreateEvent(Event model, List<Ticket> tickets, IFormFile imageFile)
         {
             var userIdNullable = HttpContext.Session.GetInt32("UserId");
             if (userIdNullable == null)
             {
                 return RedirectToAction("Login", "Account");
             }
+            if (!ModelState.IsValid || tickets == null || !tickets.Any())
+            {
+                TempData["Error"] = "Vui lòng thêm ít nhất một loại vé.";
+                ViewBag.Categories = new SelectList(await _eventRepository.GetCategoriesAsync(), "Id", "Name");
+                return View(model);
+            }
+            if (imageFile != null && imageFile.Length > 0)
+            {
+                model.ImageUrl = await _cloudinaryService.UploadImageAsync(imageFile);
+            }
             var userId = userIdNullable.Value;
+            model.Tickets = tickets;
             await _eventRepository.CreateEventAsync(model, userId);
+            TempData["Success"] = "Tạo sự kiện thành công!";
             return RedirectToAction("Index");
         }
 
@@ -82,12 +97,12 @@ namespace ConcertTicketProject.Controllers
 
             var model = new EventStatisticsViewModel
             {
-                Event = evt,                            
+                Event = evt,
                 TotalTicketsSold = stats.TotalTicketsSold,
                 TotalRevenue = stats.TotalRevenue,
-                TicketTypeSales = stats.TicketTypeSales,  
-                MonthlyRevenueLabels = stats.MonthlyRevenueLabels, 
-                MonthlyRevenueData = stats.MonthlyRevenueData,     
+                TicketTypeSales = stats.TicketTypeSales,
+                MonthlyRevenueLabels = stats.MonthlyRevenueLabels,
+                MonthlyRevenueData = stats.MonthlyRevenueData,
             };
             return View(model);
         }
@@ -112,7 +127,7 @@ namespace ConcertTicketProject.Controllers
         public async Task<IActionResult> EditEvent(int id)
         {
             var eventItem = await _eventRepository.GetEventByIdAsync(id);
-            if (eventItem == null) 
+            if (eventItem == null)
             {
                 return NotFound();
             }
@@ -149,9 +164,8 @@ namespace ConcertTicketProject.Controllers
             return View(await _statisticsService.GetAdminDashboardAsync());
         }
 
-        // GET: Hiển thị form chỉnh sửa user
         [HttpGet]
-        [Authorize(Roles = "1")] // Chỉ Admin
+        [Authorize(Roles = "1")]
         public async Task<IActionResult> EditUser(int id)
         {
             var user = await _userRepository.GetByIdAsync(id);
@@ -177,11 +191,11 @@ namespace ConcertTicketProject.Controllers
             };
 
             ViewBag.Roles = new List<SelectListItem>
-    {
-        new SelectListItem { Value = "1", Text = "Admin" },
-        new SelectListItem { Value = "2", Text = "Organization" },
-        new SelectListItem { Value = "3", Text = "Customer" }
-    };
+            {
+                new SelectListItem { Value = "1", Text = "Admin" },
+                new SelectListItem { Value = "2", Text = "Organization" },
+                new SelectListItem { Value = "3", Text = "Customer" }
+             };
 
             return View(model);
         }
@@ -228,7 +242,7 @@ namespace ConcertTicketProject.Controllers
         [Authorize(Roles = "1")]
         public async Task<IActionResult> ApproveChanges()
         {
-            var pending = await _eventRepository.GetPendingChangesAsync(); // Assume method
+            var pending = await _eventRepository.GetPendingChangesAsync();
             return View(pending);
         }
 
@@ -251,7 +265,7 @@ namespace ConcertTicketProject.Controllers
                 await _eventRepository.RejectChangeAsync(requestId, userId);
             }
 
-                TempData["Success"] = approve ? "Đã duyệt thay đổi." : "Đã từ chối yêu cầu.";
+            TempData["Success"] = approve ? "Đã duyệt thay đổi." : "Đã từ chối yêu cầu.";
             return RedirectToAction("ApproveChanges");
         }
     }

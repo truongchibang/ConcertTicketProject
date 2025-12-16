@@ -4,13 +4,45 @@
 }
 <!-- Font Awesome for icons -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+<!-- Animate.css for animation -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
 <style>
-    .event-hero { background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('@Model.Event.ImageUrl'); background-size: cover; background-position: center; height: 500px; color: white; display: flex; align-items: center; justify-content: center; text-align: center; border-radius: 10px; box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
-    .ticket-accordion .accordion-button { font-weight: bold; }
-    .review-card { border-left: 4px solid #007bff; margin-bottom: 15px; padding: 15px; box-shadow: 0 5px 10px rgba(0,0,0,0.1); }
-    .star-rating { color: #ffc107; }
-    .similar-card { transition: transform 0.3s; }
-    .similar-card:hover { transform: scale(1.05); }
+    .event-hero {
+        background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('@Model.Event.ImageUrl');
+        background-size: cover;
+        background-position: center;
+        height: 500px;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        border-radius: 10px;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    .ticket-accordion .accordion-button {
+        font-weight: bold;
+    }
+
+    .review-card {
+        border-left: 4px solid #007bff;
+        margin-bottom: 15px;
+        padding: 15px;
+        box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+    }
+
+    .star-rating {
+        color: #ffc107;
+    }
+
+    .similar-card {
+        transition: transform 0.3s;
+    }
+
+        .similar-card:hover {
+            transform: scale(1.05);
+        }
 </style>
 
 <!-- Hero Section for Event Image and Basic Info -->
@@ -75,7 +107,7 @@
             <div class="text-end mt-5 p-4 bg-light rounded shadow">
                 <h3 class="total-price" id="totalPrice">0 VND</h3>
                 <p class="text-muted mb-3">Tổng tiền tạm tính (chưa bao gồm phí dịch vụ)</p>
-                <button type="submit" class="btn btn-success btn-lg px-5 shadow-lg">
+                <button type="submit" onclick="return checkTotalQty();" class="btn btn-success btn-lg px-5 shadow-lg">
                     <i class="fas fa-credit-card me-2"></i>Tiến Hành Thanh Toán
                 </button>
             </div>
@@ -93,23 +125,35 @@
     <!-- Reviews (Q&A Section with Form) -->
     <section class="mb-5">
         <h2 class="section-title">Đánh Giá & Hỏi Đáp</h2>
-        @foreach (var review in Model.Reviews)
-        {
-            <div class="review-card rounded bg-light">
-                <div class="star-rating">
-                    @for (int i = 1; i <= 5; i++)
-                    {
-                        <i class="fas fa-star @(i <= review.Rating ? "" : "fa-regular")"></i>
-                    }
+        <div id="reviewContainer" class="review-list">
+            @foreach (var review in Model.Reviews.OrderByDescending(r => r.Date))
+            {
+                <div class="review-card rounded bg-light p-4 mb-3">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <div class="star-rating mb-2">
+                                @for (int i = 1; i <= 5; i++)
+                                {
+                                    <i class="fas fa-star @(i <= review.Rating ? "text-warning" : "text-muted")"></i>
+                                }
+                            </div>
+                            <p class="mb-1"><strong>Khách hàng #@review.UserId</strong></p>
+                            <p class="mb-2">@(string.IsNullOrEmpty(review.Comment) ? "<em>Không có bình luận</em>" : review.Comment)</p>
+                        </div>
+                        <small class="text-muted">@review.Date.ToString("dd/MM/yyyy HH:mm")</small>
+                    </div>
                 </div>
-                <p class="mb-1"><strong>User #@review.UserId:</strong> @review.Comment</p>
-                <small class="text-muted">@review.Date.ToString("dd/MM/yyyy HH:mm")</small>
-            </div>
-        }
+            }
+        </div>
+
         @if (!Model.Reviews.Any())
         {
-            <p class="text-muted">Chưa có đánh giá nào.</p>
+            <div class="text-center py-5 text-muted">
+                <i class="fas fa-comment-slash fa-3x mb-3"></i>
+                <p>Chưa có đánh giá nào. Hãy là người đầu tiên!</p>
+            </div>
         }
+
         <!-- Review Form -->
         <form method="post" asp-action="AddReview" asp-route-eventId="@Model.Event.Id">
             <div class="form-group">
@@ -156,6 +200,7 @@
 @section Scripts {
     <script>
         function calculateTotal() {
+            let totalQty = 0;
             let total = 0;
             document.querySelectorAll('input[name^="quantities"]').forEach(input => {
                 const qty = parseInt(input.value) || 0;
@@ -165,8 +210,22 @@
                     input.value = max;
                     qty = max;
                 }
+                totalQty += qty;
                 total += qty * price;
             });
+            if (totalQty > 5) {
+                    alert("Bạn chỉ được mua tối đa 5 vé cho mỗi sự kiện.");
+                    // Reset qty cuối cùng để tổng =5
+                    let excess = totalQty - 5;
+                    for (let i = inputs.length - 1; i >= 0 && excess > 0; i--) {
+                         let qty = parseInt(inputs[i].value) || 0;
+                         let reduce = Math.min(qty, excess);
+                         inputs[i].value = qty - reduce;
+                         excess -= reduce;
+                    }
+                    calculateTotal(); // Recalculate
+                    return;
+            }
             document.getElementById('totalPrice').textContent = total.toLocaleString('vi-VN') + ' VND';
         }
 
@@ -177,5 +236,91 @@
 
         // Tính tổng khi load trang
         calculateTotal();
+    </script>
+    <script>
+        function checkTotalQty() {
+            let totalQty = 0;
+            document.querySelectorAll('input[name^="quantities"]').forEach(input => {
+                totalQty += parseInt(input.value) || 0;
+            });
+            if (totalQty > 5) {
+                alert("Bạn chỉ được mua tối đa 5 vé cho mỗi sự kiện.");
+                return false;
+            }
+            if (totalQty == 0) {
+                alert("Vui lòng chọn ít nhất 1 vé.");
+                return false;
+            }
+            return true;
+        }
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.0/signalr.min.js"></script>
+    <script>
+        // Kết nối SignalR
+        const connection = new signalR.HubConnectionBuilder()
+            .withUrl("/reviewHub")
+            .withAutomaticReconnect()
+            .build();
+
+        // Container chứa danh sách review
+        const reviewContainer = document.getElementById('reviewContainer');
+
+        // Hàm hiển thị toast thông báo
+        function showNewReviewToast() {
+            // Tạo toast element nếu chưa có
+            let toastEl = document.getElementById('newReviewToast');
+            if (!toastEl) {
+                toastEl = document.createElement('div');
+                toastEl.id = 'newReviewToast';
+                toastEl.className = 'toast align-items-center text-bg-success border-0 position-fixed bottom-0 end-0 p-3 m-3 animate__animated animate__fadeInRight';
+                toastEl.style.zIndex = 9999;
+                toastEl.innerHTML = `
+                    <div class="d-flex">
+                        <div class="toast-body">
+                            <i class="fas fa-comment-dots me-2"></i>
+                            <strong>Có đánh giá mới!</strong>
+                        </div>
+                        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+                    </div>
+                `;
+                document.body.appendChild(toastEl);
+            }
+
+            // Hiển thị toast
+            const toast = new bootstrap.Toast(toastEl);
+            toast.show();
+
+            // Tự ẩn sau 5 giây nếu user không đóng
+            setTimeout(() => toast.hide(), 5000);
+        }
+
+        // Khi nhận review mới từ server
+        connection.on("ReceiveReview", function (reviewHtml) {
+            if (reviewContainer) {
+                // Chèn review mới vào đầu danh sách với animation
+                reviewContainer.insertAdjacentHTML('afterbegin', reviewHtml);
+
+                // Hiển thị thông báo toast
+                showNewReviewToast();
+            }
+        });
+
+        // Bắt đầu kết nối
+        connection.start()
+            .then(function () {
+                // Tham gia room của sự kiện hiện tại
+                connection.invoke("JoinEventRoom", @Model.Event.Id)
+                    .catch(err => console.error("Join room error:", err.toString()));
+                console.log("SignalR connected - Joined room Event_@Model.Event.Id");
+            })
+            .catch(function (err) {
+                console.error("SignalR connection error:", err.toString());
+            });
+
+        // Khi rời trang (đóng tab, chuyển trang...)
+        window.addEventListener('beforeunload', function () {
+            connection.invoke("LeaveEventRoom", @Model.Event.Id)
+                .catch(err => console.error("Leave room error:", err.toString()));
+        });
     </script>
 }

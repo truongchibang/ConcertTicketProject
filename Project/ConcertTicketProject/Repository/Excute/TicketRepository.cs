@@ -1,4 +1,4 @@
-﻿using ConcertTicketProject.Test;
+﻿using ConcertTicketProject.ModelsProject;
 using Microsoft.EntityFrameworkCore;
 using System.Threading.Tasks;
 

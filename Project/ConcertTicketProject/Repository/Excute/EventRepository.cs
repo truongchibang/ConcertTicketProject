@@ -1,4 +1,4 @@
-﻿using ConcertTicketProject.Test;
+﻿using ConcertTicketProject.ModelsProject;
 using Microsoft.EntityFrameworkCore;
 using System.Collections.Generic;
 using System.Linq;
@@ -203,6 +203,12 @@ public class EventRepository : IEventRepository
         .Include(r => r.Event)
         .OrderByDescending(r => r.RequestDate)
         .ToListAsync();
+    }
+
+    public Task AddReviewAsync(Review review)
+    {
+        _context.Reviews.Add(review);
+        return _context.SaveChangesAsync();
     }
 
     public Task<Event> GetEventByIdAsync(int eventId)

@@ -1,4 +1,4 @@
-﻿using ConcertTicketProject.Test;
+﻿using ConcertTicketProject.ModelsProject;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -19,5 +19,6 @@ public interface IEventRepository
     Task RejectChangeAsync(int requestId, int adminId);
     Task CreateEventAsync(Event evnt, int userId);
     Task<List<EventChangeRequest>> GetChangeRequestsByOrganizationAsync(int userId);
+    Task AddReviewAsync(Review review);
     Task<(IEnumerable<Event> Events, int TotalCount)> GetFilteredEventsAsync(string search, int categoryId, decimal minPrice, decimal maxPrice, string sortBy, int page, int pageSize);
 }

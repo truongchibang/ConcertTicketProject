@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace ConcertTicketProject.Test;
+namespace ConcertTicketProject.ModelsProject;
 
 public partial class Ticket
 {
@@ -18,4 +18,6 @@ public partial class Ticket
     public virtual Event? Event { get; set; }
 
     public virtual ICollection<OrderItem> OrderItems { get; set; } = new List<OrderItem>();
+
+    public virtual ICollection<Reservation> Reservations { get; set; } = new List<Reservation>();
 }

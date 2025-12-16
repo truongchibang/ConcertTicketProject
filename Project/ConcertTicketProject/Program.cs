@@ -1,11 +1,14 @@
-﻿using ConcertTicketProject.Test;
-using ConcertTicketProject.Repository;
+﻿using ConcertTicketProject.Repository;
 using ConcertTicketProject.Repository.Excute;
 using ConcertTicketProject.Services;
 using ConcertTicketProject.Services.Execute;
+using ConcertTicketProject.SignalR;
+using ConcertTicketProject.ModelsProject;
+using ConcertTicketProject.WorkerService;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authentication.Google;
 using Microsoft.EntityFrameworkCore;
+using VMS_G4.Models.ViewModels;
 using VMS_G4.Services;
 using VMS_G4.Services.Impl;
 
@@ -13,6 +16,12 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+//SignalR
+builder.Services.AddSignalR();
+
+//Worker Service
+builder.Services.AddHostedService<ReservationCleanupWorker>();
 
 //Connect to Database
 builder.Services.AddDbContext<ConcertTicketDbContext>(options =>
@@ -25,12 +34,16 @@ builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IResetTokenRepository, ResetTokenRepository>();
 builder.Services.AddScoped<IOrderRepository, OrderRepository>();
 builder.Services.AddScoped<ITicketRepository, TicketRepository>();
+builder.Services.AddScoped<IReservationRepository, ReservationRepository>();
 
 //Add Service
 builder.Services.AddScoped<INotificationService, NotificationService>();
 builder.Services.AddScoped<ICloudinaryService, CloudinaryService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IStatisticsService, StatisticsService>();
+
+//Email
+builder.Services.Configure<EmailSettings>(builder.Configuration.GetSection("EmailSettings"));
 
 //Google OAuth2
 //builder.Services.AddAuthentication(options =>
@@ -84,6 +97,8 @@ app.UseSession();
 app.UseRouting();
 
 app.UseAuthorization();
+
+app.MapHub<ReviewHub>("/reviewHub");
 
 app.MapControllerRoute(
     name: "default",

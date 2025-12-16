@@ -355,4 +355,5 @@ C:\Users\bangc\OneDrive\Máy tính\Tài liệu - FPT University\Kì 7\PRN222\Con
 C:\Users\bangc\OneDrive\Máy tính\Tài liệu - FPT University\Kì 7\PRN222\ConcertTicketProject\Project\ConcertTicketProject\bin\Debug\net8.0\Newtonsoft.Json.dll
 C:\Users\bangc\OneDrive\Máy tính\Tài liệu - FPT University\Kì 7\PRN222\ConcertTicketProject\Project\ConcertTicketProject\bin\Debug\net8.0\BCrypt.Net-Next.dll
 C:\Users\bangc\OneDrive\Máy tính\Tài liệu - FPT University\Kì 7\PRN222\ConcertTicketProject\Project\ConcertTicketProject\bin\Debug\net8.0\Microsoft.AspNetCore.Authentication.Google.dll
+C:\Users\bangc\OneDrive\Máy tính\Tài liệu - FPT University\Kì 7\PRN222\ConcertTicketProject\Project\ConcertTicketProject\bin\Debug\net8.0\libman.json
 C:\Users\bangc\OneDrive\Máy tính\Tài liệu - FPT University\Kì 7\PRN222\ConcertTicketProject\Project\ConcertTicketProject\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt

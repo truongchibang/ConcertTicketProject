@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using ConcertTicketProject;
-using ConcertTicketProject.Test;
+using ConcertTicketProject.ModelsProject;
 using System.Threading.Tasks;
 
 public class HomeController : Controller
@@ -27,10 +27,9 @@ public class HomeController : Controller
         //}
 
         if (maxPrice <= 0) maxPrice = decimal.MaxValue;
-
+        
         const int pageSize = 12;
         var (filteredEvents, totalCount) = await _eventRepository.GetFilteredEventsAsync(search, categoryId, minPrice, maxPrice, sortBy, page, pageSize);
-
         var model = new HomeViewModel
         {
             FeaturedEvents = await _eventRepository.GetFeaturedEventsAsync(),

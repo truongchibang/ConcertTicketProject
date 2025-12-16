@@ -1,4 +1,4 @@
-﻿using ConcertTicketProject.Test;
+﻿using ConcertTicketProject.ModelsProject;
 using ConcertTicketProject.Models;
 
 public class HomeViewModel

@@ -1,5 +1,6 @@
-﻿using ConcertTicketProject.Test;
+﻿using ConcertTicketProject.ModelsProject;
 using Microsoft.EntityFrameworkCore;
+using Newtonsoft.Json.Linq;
 using System.Security.Claims;
 
 namespace ConcertTicketProject.Services
@@ -11,6 +12,7 @@ namespace ConcertTicketProject.Services
         Task<User> Login(string email, string password, string ip);
 
         Task SendResetPassword(string email);
+        Task<bool> ResetPassword(string token, string newPassword);
         Task<User?> HandleGoogleLoginAsync(ClaimsPrincipal principal, string ip);
     }
 }

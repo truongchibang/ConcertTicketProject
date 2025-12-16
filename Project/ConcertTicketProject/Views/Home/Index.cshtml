@@ -1,6 +1,11 @@
 ﻿@model HomeViewModel
 @{
     ViewData["Title"] = "Trang Chủ - Bán Vé Concert";
+    bool hasFilter = !string.IsNullOrEmpty(Model.SearchQuery) ||
+                     Model.CategoryId > 0 ||
+                     Model.MinPrice > 0 ||
+                     Model.MaxPrice > 0 ||
+                     Model.SortBy != "DateAsc";
 }
 <!-- Add Font Awesome for icons -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
@@ -126,7 +131,7 @@
         </div>
     </form>
 </section>
-@if (Model.FilteredEvents.Any() && (Model.SearchQuery != null || Model.CategoryId > 0 || Model.MinPrice > 0 || Model.MaxPrice > 0 || Model.SortBy != "DateAsc"))
+@if (hasFilter)
 {
     <section class="mb-5">
         <div class="d-flex justify-content-between align-items-center mb-4">

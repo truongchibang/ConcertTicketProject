@@ -1,14 +1,10 @@
-﻿// Updated CheckoutController with fixes:
-// - In PaymentCallback: Change RedirectToAction to pass orderId (not order object)
-// - In OrderSuccess: Fetch the order asynchronously and pass it as model to the view
-// - Also, eagerly load related entities (OrderItems, Tickets, Event) if needed via repository method (assuming you have Include in GetByIdAsync or a custom method)
-
-using ConcertTicketProject.Repository;
+﻿using ConcertTicketProject.Repository;
 using ConcertTicketProject.Services;
-using ConcertTicketProject.Test;
+using ConcertTicketProject.ModelsProject;
 using ConcertTicketProject.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -22,22 +18,25 @@ namespace ConcertTicketProject.Controllers
     public class CheckoutController : Controller
     {
         private readonly IEventRepository _eventRepository;
-        private readonly ITicketRepository _ticketRepository; // Nếu có, hoặc dùng Event.Tickets
+        private readonly ITicketRepository _ticketRepository;
         private readonly IOrderRepository _orderRepository;
         private readonly IUserRepository _userRepository;
-        // Cấu hình VNPay (nên đưa vào appsettings.json)
+        private readonly IReservationRepository _reservationRepository;
+
+
         private readonly string _vnpUrl = "https://sandbox.vnpayment.vn/paymentv2/vpcpay.html";
         private readonly string _vnpTmnCode = "ZE08YF3N";
         private readonly string _vnpHashSecret = "GSS7Q7B6JF91MV75FJX7KQH8O76LCPQ4";
         private readonly string _vnpReturnUrl = "https://localhost:7005/Checkout/PaymentCallback";
-        public CheckoutController(IEventRepository eventRepository, IOrderRepository orderRepository, IUserRepository userRepository, ITicketRepository ticketRepository = null)
+        public CheckoutController(IEventRepository eventRepository, IOrderRepository orderRepository, IUserRepository userRepository, ITicketRepository ticketRepository = null, IReservationRepository reservationRepository = null)
         {
             _eventRepository = eventRepository;
             _orderRepository = orderRepository;
             _userRepository = userRepository;
             _ticketRepository = ticketRepository;
+            _reservationRepository = reservationRepository;
         }
-        // GET: Hiển thị form xác nhận đơn hàng
+
         [HttpGet]
         public async Task<IActionResult> Index(int eventId, Dictionary<int, int> quantities)
         {
@@ -78,7 +77,7 @@ namespace ConcertTicketProject.Controllers
             };
             return View(model);
         }
-        // POST: Tạo thanh toán VNPay
+
         [HttpPost]
         public async Task<IActionResult> CreatePayment(int eventId, Dictionary<int, int> quantities)
         {
@@ -88,13 +87,13 @@ namespace ConcertTicketProject.Controllers
                 return RedirectToAction("Login", "Account");
             }
             var userId = userIdNullable.Value;
-            // Kiểm tra có chọn vé nào không
+
             if (quantities == null || !quantities.Any(q => q.Value > 0))
             {
                 TempData["Error"] = "Vui lòng chọn ít nhất một loại vé.";
                 return RedirectToAction("Details", "Events", new { id = eventId });
             }
-            // Lấy thông tin sự kiện để tính tổng tiền và lưu đơn
+
             var evt = await _eventRepository.GetEventByIdAsync(eventId);
             if (evt == null)
             {
@@ -122,7 +121,28 @@ namespace ConcertTicketProject.Controllers
                 TempData["Error"] = "Vé đã hết hoặc số lượng không hợp lệ.";
                 return RedirectToAction("Details", "Events", new { id = eventId });
             }
-            // Tạo đơn hàng
+
+            var reservationIds = new List<int>();
+            try
+            {
+                foreach (var kv in quantities.Where(q => q.Value > 0))
+                {
+                    var ticket = evt.Tickets.FirstOrDefault(t => t.Id == kv.Key);
+                    if (ticket == null || ticket.QuantityAvailable < kv.Value)
+                    {
+                        throw new InvalidOperationException("Không đủ vé.");
+                    }
+                    reservationIds.Add(await _reservationRepository.CreateReservationAsync(userId, ticket.Id, kv.Value, TimeSpan.FromMinutes(15)));
+                }
+            }
+            catch
+            {
+                // Nếu lỗi giữ vé → giải phóng các reservation đã tạo
+                await _reservationRepository.CancelReservationsForOrderAsync(0); // 0 nghĩa là không order
+                TempData["Error"] = "Không đủ vé. Vui lòng thử lại.";
+                return RedirectToAction("Details", "Events", new { id = eventId });
+            }
+
             var order = new Order
             {
                 UserId = userId,
@@ -138,7 +158,9 @@ namespace ConcertTicketProject.Controllers
             };
             await _orderRepository.AddAsync(order);
             await _orderRepository.SaveChangesAsync();
-            // Tạo thông tin thanh toán VNPay
+
+            HttpContext.Session.SetString("ReservationIds", string.Join(",", reservationIds));
+
             var vnpay = new VnPayLibrary();
             vnpay.AddRequestData("vnp_Version", "2.1.0");
             vnpay.AddRequestData("vnp_Command", "pay");
@@ -156,7 +178,7 @@ namespace ConcertTicketProject.Controllers
             var paymentUrl = vnpay.CreateRequestUrl(_vnpUrl, _vnpHashSecret);
             return Redirect(paymentUrl);
         }
-        // Callback từ VNPay
+
         [HttpGet]
         public async Task<IActionResult> PaymentCallback()
         {
@@ -176,26 +198,31 @@ namespace ConcertTicketProject.Controllers
                 {
                     if (vnpResponseCode == "00" && vnpTransactionStatus == "00")
                     {
-                        // Thanh toán thành công
+
                         var order = await _orderRepository.GetByIdAsync((int)orderId);
                         if (order != null)
                         {
                             order.Status = "Confirmed";
                             await _orderRepository.UpdateAsync(order);
-                            await _orderRepository.SaveChangesAsync();  
+                            await _orderRepository.SaveChangesAsync();
 
-                            foreach (var item in order.OrderItems)
+                            var reservationIdsStr = HttpContext.Session.GetString("ReservationIds");
+                            if (!string.IsNullOrEmpty(reservationIdsStr))
                             {
-                                var ticket = await _ticketRepository.GetByIdAsync(item.TicketId);
-                                if (ticket != null)
-                                {
-                                    ticket.QuantityAvailable -= item.Quantity;
-                                    await _ticketRepository.UpdateAsync(ticket);
-                                    await _ticketRepository.SaveChangesAsync();  
-                                }
+                                var ids = reservationIdsStr.Split(',').Select(int.Parse);
+                                await _reservationRepository.ConfirmReservationsForOrderAsync(order.Id, ids);
                             }
                         }
-                        TempData["Success"] = $"Thanh toán thành công đơn hàng #{orderId}!";
+                        else
+                        {
+                            var reservationIdsStr = HttpContext.Session.GetString("ReservationIds");
+                            if (!string.IsNullOrEmpty(reservationIdsStr))
+                            {
+                                var ids = reservationIdsStr.Split(',').Select(int.Parse);
+                                await _reservationRepository.CancelReservationsForOrderAsync(order.Id);
+                            }
+                        }
+                            TempData["Success"] = $"Thanh toán thành công đơn hàng #{orderId}!";
                         return RedirectToAction("OrderSuccess", new { orderId });
                     }
                     else
@@ -213,13 +240,13 @@ namespace ConcertTicketProject.Controllers
 
         public async Task<IActionResult> OrderSuccess(int orderId)
         {
-            var order = await _orderRepository.GetByIdAsync(orderId); 
+            var order = await _orderRepository.GetByIdAsync(orderId);
             if (order == null)
             {
                 TempData["Error"] = "Đơn hàng không tồn tại.";
                 return RedirectToAction("Index", "Home");
             }
-            return View(order);  
+            return View(order);
         }
         private string GetIpAddress()
         {

@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace ConcertTicketProject.Test;
+namespace ConcertTicketProject.ModelsProject;
 
 public partial class EventChangeRequest
 {
