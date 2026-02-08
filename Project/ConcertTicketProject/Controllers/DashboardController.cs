@@ -181,6 +181,12 @@ namespace ConcertTicketProject.Controllers
                 TempData["Error"] = "Bạn không thể chỉnh sửa tài khoản Admin của chính mình.";
                 return RedirectToAction("ManageUsers");
             }
+            var choosen = await _userRepository.GetByIdAsync(currentUserId.Value);
+            if (currentUserId.HasValue && user.RoleId == choosen.RoleId)
+            {
+                TempData["Error"] = "Bạn không thể chỉnh sửa tài khoản Admin.";
+                return RedirectToAction("ManageUsers");
+            }
 
             var model = new EditUserViewModel
             {
@@ -228,7 +234,12 @@ namespace ConcertTicketProject.Controllers
                 TempData["Error"] = "Bạn không thể thay đổi tài khoản Admin của chính mình.";
                 return RedirectToAction("ManageUsers");
             }
-
+            var choosen = await _userRepository.GetByIdAsync(currentUserId.Value);
+            if (currentUserId.HasValue && user.RoleId == choosen.RoleId)
+            {
+                TempData["Error"] = "Bạn không thể chỉnh sửa tài khoản Admin.";
+                return RedirectToAction("ManageUsers");
+            }
             user.RoleId = model.NewRoleId;
             user.IsActive = model.IsActive;
 
